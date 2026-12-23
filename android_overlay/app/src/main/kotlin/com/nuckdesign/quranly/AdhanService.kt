@@ -47,7 +47,11 @@ class AdhanService : Service() {
     private fun play(c: Config, prayer: String) {
         release()
         val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
-        val raw = if (c.sound(prayer) == "short") R.raw.adhan_short else R.raw.adhan_full
+        val raw = when {
+            c.sound(prayer) == "short" -> R.raw.adhan_short
+            prayer == "fajr" -> R.raw.adhan_fajr
+            else -> R.raw.adhan_full
+        }
         val custom = c.customSound?.takeIf { c.sound(prayer) == "custom" && File(it).exists() }
         val source = if (custom != null) Uri.fromFile(File(custom)) else Uri.parse("android.resource://$packageName/$raw")
         focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(attrs).build()

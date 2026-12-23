@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/common.dart';
 import '../../core/settings.dart';
+import '../../design_system/theme.dart';
 import '../../design_system/widgets.dart';
-import '../home/home_screen.dart';
+import 'prayer_widgets.dart';
 import 'location.dart';
 
 const methods = {
@@ -71,19 +72,23 @@ class PrayerScreen extends ConsumerWidget {
     final adjust = s.map('adjust');
     return Scaffold(
       appBar: AppBar(title: Text(t.prayerTimes), actions: [IconButton(tooltip: t.adhanSettings, icon: const Icon(Icons.notifications_active_outlined), onPressed: () => context.push('/adhan'))]),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
-        if (s.hasLocation) const PrayerList(),
+      body: ListView(padding: pagePadding, children: [
+        if (s.hasLocation) ...[const PrayerHero(tappable: false), const SizedBox(height: 12), const PrayerList()],
         SectionTitle(t.location),
-        LocationPicker(s),
-        SectionTitle(t.method),
-        CalculationSettings(s),
-        SectionTitle(t.adjustments),
+        Panel(child: LocationPicker(s)),
         Card(
-          child: Column(children: [
-            for (final k in adjust.keys)
-              Stepper_(label: prayerName(t, k), value: adjust[k] as int, onChanged: (v) => s.set('adjust', {...adjust, k: v})),
-            Stepper_(label: t.hijriAdjust, value: s.get<int>('hijriAdjust'), limit: 2, onChanged: (v) => s.set('hijriAdjust', v)),
-          ]),
+          child: ExpansionTile(
+            shape: const Border(),
+            leading: const Icon(Icons.tune_rounded),
+            title: Text(t.advanced),
+            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            children: [
+              CalculationSettings(s),
+              SectionTitle(t.adjustments),
+              for (final k in adjust.keys) Stepper_(label: prayerName(t, k), value: adjust[k] as int, onChanged: (v) => s.set('adjust', {...adjust, k: v})),
+              Stepper_(label: t.hijriAdjust, value: s.get<int>('hijriAdjust'), limit: 2, onChanged: (v) => s.set('hijriAdjust', v)),
+            ],
+          ),
         ),
       ]),
     );

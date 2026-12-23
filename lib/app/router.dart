@@ -29,6 +29,8 @@ GoRouter buildRouter(WidgetRef ref) {
             StatefulShellBranch(routes: [GoRoute(path: r.$1, builder: (_, _) => r.$2)]),
         ],
       ),
+      GoRoute(path: '/amal/:page', builder: (_, s) => AmalPage(s.pathParameters['page']!)),
+      GoRoute(path: '/settings/:page', builder: (_, s) => SettingsPage(s.pathParameters['page']!)),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/read/:ayah', builder: (_, s) {
         final i = int.tryParse(s.pathParameters['ayah']!) ?? 0;
@@ -75,11 +77,11 @@ class _Shell extends ConsumerWidget {
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
-            NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home), label: t.home),
-            NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book), label: t.quran),
-            NavigationDestination(icon: const Icon(Icons.route_outlined), selectedIcon: const Icon(Icons.route), label: t.journey),
-            NavigationDestination(icon: const Icon(Icons.volunteer_activism_outlined), selectedIcon: const Icon(Icons.volunteer_activism), label: t.amal),
-            NavigationDestination(icon: const Icon(Icons.person_outline), selectedIcon: const Icon(Icons.person), label: t.profile),
+            NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home_rounded), label: t.home),
+            NavigationDestination(icon: const Icon(Icons.menu_book_outlined), selectedIcon: const Icon(Icons.menu_book_rounded), label: t.quran),
+            NavigationDestination(icon: const Icon(Icons.flag_outlined), selectedIcon: const Icon(Icons.flag_rounded), label: t.journey),
+            NavigationDestination(icon: const Icon(Icons.volunteer_activism_outlined), selectedIcon: const Icon(Icons.volunteer_activism_rounded), label: t.amal),
+            NavigationDestination(icon: const Icon(Icons.grid_view_outlined), selectedIcon: const Icon(Icons.grid_view_rounded), label: t.profile),
           ],
         ),
       ]),

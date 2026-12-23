@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../../core/common.dart';
 import '../../data/quran_repository.dart';
 import '../../data/store.dart';
+import '../../design_system/theme.dart';
 import '../../design_system/widgets.dart';
 import '../../domain/journey.dart';
 import '../audio/audio.dart';
-import '../home/home_screen.dart';
+import '../prayer_times/prayer_widgets.dart';
 import 'duas.dart';
 
 class AmalScreen extends StatelessWidget {
@@ -16,20 +18,33 @@ class AmalScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    return DefaultTabController(
-      length: 5,
-      child: Column(children: [
-        TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: [Tab(text: t.prayerTracker), Tab(text: t.dhikr), Tab(text: t.duas), Tab(text: t.charity), Tab(text: t.journal)]),
-        const Expanded(child: TabBarView(children: [_Prayers(), _Dhikr(), _Duas(), _CharityTab(), _Journal()])),
-      ]),
-    );
+    Widget tile(IconData icon, String label, String page) => Expanded(child: ActionTile(icon: icon, label: label, onTap: () => context.push('/amal/$page')));
+    return ListView(padding: pagePadding, children: [
+      PageTitle(t.amal),
+      SectionTitle(t.todayPrayers),
+      const PrayerChecklist(),
+      const SizedBox(height: 8),
+      Row(children: [tile(Icons.touch_app_rounded, t.dhikr, 'dhikr'), const SizedBox(width: 12), tile(Icons.menu_book_rounded, t.duas, 'duas')]),
+      Row(children: [tile(Icons.volunteer_activism_rounded, t.charity, 'charity'), const SizedBox(width: 12), tile(Icons.edit_note_rounded, t.journal, 'journal')]),
+    ]);
   }
 }
 
-class _Prayers extends StatelessWidget {
-  const _Prayers();
+/// One activity on its own screen: less to look at, and a clear way back.
+class AmalPage extends StatelessWidget {
+  const AmalPage(this.page, {super.key});
+  final String page;
   @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(20), children: [SectionTitle(context.t.prayerTracker), const PrayerChecklist()]);
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final (title, body) = switch (page) {
+      'duas' => (t.duas, const _Duas() as Widget),
+      'charity' => (t.charity, const _CharityTab()),
+      'journal' => (t.journal, const _Journal()),
+      _ => (t.dhikr, const _Dhikr()),
+    };
+    return Scaffold(appBar: AppBar(title: Text(title)), body: SafeArea(child: body));
+  }
 }
 
 class _Passage extends ConsumerWidget {

@@ -5,7 +5,7 @@ import 'package:quranly/core/native.dart';
 import 'package:quranly/main.dart' as app;
 
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   // The home screen has a one-second clock, so pumpAndSettle would never return.
   Future<void> wait(WidgetTester tester, [int ms = 1200]) async {
@@ -15,31 +15,82 @@ void main() {
   }
 
   testWidgets('onboarding, navigation, reader, themes, languages, adhan', (tester) async {
+    Future<void> shot(String name) async {
+      await wait(tester, 800);
+      await binding.takeScreenshot(name);
+    }
+
+    Future<void> tap(Finder f, [int ms = 1500]) async {
+      await tester.ensureVisible(f);
+      await wait(tester, 500);
+      await tester.tap(f);
+      await wait(tester, ms);
+    }
+
+    Future<void> back() => tap(find.byType(BackButton));
+
     await app.main();
     await wait(tester, 4000);
-    await tester.tap(find.byKey(const Key('skip')));
-    await wait(tester);
+    await binding.convertFlutterSurfaceToImage();
+    await shot('01-onboarding-welcome');
+    await tap(find.byKey(const Key('continue')));
+    await tap(find.text('Pilih kota'));
+    await tap(find.descendant(of: find.byType(BottomSheet), matching: find.byType(ListTile)).first, 2500);
+    await shot('02-onboarding-location');
+    await tap(find.byKey(const Key('continue')));
+    await shot('03-onboarding-adhan');
+    await tap(find.byKey(const Key('continue')));
+    await shot('04-onboarding-goal');
+    await tap(find.byKey(const Key('continue')), 3000);
     expect(find.text("Assalamu'alaikum"), findsOneWidget);
-    await wait(tester, 3000);
+    await shot('05-home');
 
-    await tester.tap(find.text('Mulai membaca'));
-    await wait(tester, 3000);
+    await tap(find.text('Mulai membaca'), 3000);
     expect(find.text('Al-Fatihah'), findsWidgets);
-    await tester.tap(find.byType(BackButton));
+    await shot('06-reader');
+    await tap(find.byTooltip('Tampilan baca'));
+    await shot('07-reader-settings');
+    await tester.tapAt(const Offset(20, 60));
     await wait(tester);
+    await back();
 
-    for (final tab in ["Al-Qur'an", 'Perjalanan', 'Amal', 'Profil']) {
+    for (final tab in ["Al-Qur'an", 'Target', 'Amal', 'Lainnya']) {
       await tester.tap(find.text(tab).last);
       await wait(tester, 2500);
       expect(tester.takeException(), isNull, reason: tab);
+      await shot('10-tab-${tab.replaceAll("'", '')}');
     }
 
+    await tap(find.text('Amal').last);
+    await tap(find.text('Dzikir'));
+    await shot('11-dhikr');
+    await back();
+    await tap(find.text('Lainnya').last);
+
+    await tap(find.text('Pengaturan azan'), 2500);
+    await shot('12-adhan');
+    await tap(find.text('Subuh').first);
+    await shot('13-adhan-sound');
+    await tester.tapAt(const Offset(20, 60));
+    await wait(tester);
+    await back();
+    await tap(find.text('Waktu shalat'), 2500);
+    await shot('14-prayer');
+    await back();
+
+    await tester.scrollUntilVisible(find.text("Al-Qur'an dan audio"), 250, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(find.text("Al-Qur'an dan audio"));
+    await wait(tester, 800);
+    await tester.tap(find.text("Al-Qur'an dan audio"));
+    await wait(tester, 2000);
     await tester.scrollUntilVisible(find.text('Unduhan audio'), 250, scrollable: find.byType(Scrollable).last);
     await tester.ensureVisible(find.text('Unduhan audio'));
     await wait(tester, 800);
     await tester.tap(find.text('Unduhan audio'));
     await wait(tester, 2000);
     expect(find.textContaining('Al-Fatihah'), findsWidgets);
+    await tester.tap(find.byType(BackButton));
+    await wait(tester);
     await tester.tap(find.byType(BackButton));
     await wait(tester);
     await tester.scrollUntilVisible(find.byKey(const Key('theme-dark')), -250, scrollable: find.byType(Scrollable).last);
@@ -51,8 +102,15 @@ void main() {
     await tester.tap(find.byKey(const Key('lang-en')));
     await wait(tester, 2000);
     expect(find.text('Light'), findsOneWidget); // the chip beside the one just tapped, now in English
-    await tester.tap(find.text('Home'));
-    await wait(tester, 3000);
+    await shot('15-more-dark');
+    await tap(find.text('Home'), 3000);
+    await shot('16-home-dark');
+    await tap(find.text('Goal').last, 2000);
+    await shot('17-goal-dark');
+    await tap(find.text('Home').last, 2000);
+    await tap(find.text('Continue reading').first, 3000);
+    await shot('18-reader-dark');
+    await back();
 
     // Native scheduling: location + switch on -> alarms exist; all off -> none.
     final base = <String, Object?>{'lang': 'en', 'lat': -5.1477, 'lng': 119.4327, 'place': 'Makassar', 'method': 'KEMENAG', 'adhanOn': true, 'prayerNotif': true};

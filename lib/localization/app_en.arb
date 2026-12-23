@@ -2,9 +2,9 @@
  "@@locale": "en",
  "home": "Home",
  "quran": "Quran",
- "journey": "Journey",
+ "journey": "Goal",
  "amal": "Amal",
- "profile": "Profile",
+ "profile": "More",
  "greeting": "Assalamu'alaikum",
  "nextPrayer": "Next prayer",
  "inTime": "in {time}",
@@ -279,8 +279,8 @@
    }
   }
  },
- "soundFull": "Full adhan",
- "soundShort": "Short adhan",
+ "soundFull": "Masjid al-Haram adhan",
+ "soundShort": "Short takbir",
  "soundNotify": "Notification sound",
  "soundSilent": "Silent notification",
  "soundCustom": "My own sound",
@@ -299,7 +299,7 @@
   }
  },
  "off": "Off",
- "fajrNote": "The bundled recording is not a Fajr adhan. Choose your own file for the Fajr wording.",
+ "fajrNote": "Fajr automatically uses the Fajr adhan recording.",
  "permNotif": "Allow notifications",
  "permExact": "Allow exact alarms",
  "permBattery": "Exempt from battery optimisation",
@@ -360,10 +360,36 @@
  "obLang": "Choose a language",
  "obTheme": "Choose an appearance",
  "obReady": "Your journey is ready",
- "obReadyBody": "You can change every setting later in Profile.",
+ "obReadyBody": "You can change every setting later under More.",
  "skip": "Skip",
  "continueBtn": "Continue",
  "begin": "Begin",
  "close": "Close",
- "settingsBtn": "Settings"
+ "settingsBtn": "Settings",
+ "listen": "Listen",
+ "versesProgress": "{done} of {total} verses",
+ "@versesProgress": {
+  "placeholders": {
+   "done": {
+    "type": "Object"
+   },
+   "total": {
+    "type": "Object"
+   }
+  }
+ },
+ "quranAudio": "Quran and audio",
+ "reminders": "Reminders",
+ "dataBackup": "Data and backup",
+ "setGoal": "Set your khatam goal",
+ "juzMap": "30 juz map",
+ "advanced": "Advanced settings",
+ "preview": "Play sample",
+ "permReady": "All permissions are ready",
+ "permNeeded": "Allow these so the adhan is on time",
+ "readingView": "Reading view",
+ "verseView": "Verse by verse",
+ "moreActions": "More options",
+ "todayPrayers": "Today's prayers",
+ "testSection": "Try the adhan"
 }

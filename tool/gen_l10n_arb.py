@@ -3,9 +3,9 @@ import json,re
 T="""
 home|Beranda|Home
 quran|Al-Qur'an|Quran
-journey|Perjalanan|Journey
+journey|Target|Goal
 amal|Amal|Amal
-profile|Profil|Profile
+profile|Lainnya|More
 greeting|Assalamu'alaikum|Assalamu'alaikum
 nextPrayer|Shalat berikutnya|Next prayer
 inTime|dalam {time}|in {time}
@@ -151,8 +151,8 @@ hijriAdjust|Koreksi tanggal Hijriah|Hijri date adjustment
 adhan|Azan|Adhan
 adhanGlobal|Azan otomatis|Automatic adhan
 soundFor|Suara untuk {prayer}|Sound for {prayer}
-soundFull|Azan lengkap|Full adhan
-soundShort|Azan singkat|Short adhan
+soundFull|Azan Masjidil Haram|Masjid al-Haram adhan
+soundShort|Takbir singkat|Short takbir
 soundNotify|Notifikasi biasa|Notification sound
 soundSilent|Notifikasi senyap|Silent notification
 soundCustom|Suara pilihan sendiri|My own sound
@@ -164,7 +164,7 @@ volume|Volume azan|Adhan volume
 preReminder|Pengingat sebelum shalat|Reminder before prayer
 minutes|{n} menit|{n} minutes
 off|Mati|Off
-fajrNote|Rekaman bawaan bukan azan Subuh. Pilih suara sendiri bila ingin lafaz Subuh.|The bundled recording is not a Fajr adhan. Choose your own file for the Fajr wording.
+fajrNote|Waktu Subuh otomatis memakai rekaman azan Subuh.|Fajr automatically uses the Fajr adhan recording.
 permNotif|Izinkan notifikasi|Allow notifications
 permExact|Izinkan alarm tepat waktu|Allow exact alarms
 permBattery|Kecualikan dari penghemat baterai|Exempt from battery optimisation
@@ -211,12 +211,28 @@ ob1Body|Baca Al-Qur'an secara teratur, khatam dalam 30 hari, dengan pengingat sh
 obLang|Pilih bahasa|Choose a language
 obTheme|Pilih tampilan|Choose an appearance
 obReady|Perjalanan Anda siap|Your journey is ready
-obReadyBody|Semua pengaturan bisa diubah kapan saja di Profil.|You can change every setting later in Profile.
+obReadyBody|Semua pengaturan bisa diubah kapan saja di menu Lainnya.|You can change every setting later under More.
 skip|Lewati|Skip
 continueBtn|Lanjut|Continue
 begin|Mulai|Begin
 close|Tutup|Close
 settingsBtn|Pengaturan|Settings
+listen|Dengarkan|Listen
+versesProgress|{done} dari {total} ayat|{done} of {total} verses
+quranAudio|Al-Qur'an dan audio|Quran and audio
+reminders|Pengingat|Reminders
+dataBackup|Data dan cadangan|Data and backup
+setGoal|Atur target khatam|Set your khatam goal
+juzMap|Peta 30 juz|30 juz map
+advanced|Pengaturan lanjutan|Advanced settings
+preview|Dengarkan contoh|Play sample
+permReady|Semua izin sudah siap|All permissions are ready
+permNeeded|Izinkan agar azan tepat waktu|Allow these so the adhan is on time
+readingView|Tampilan baca|Reading view
+verseView|Per ayat|Verse by verse
+moreActions|Pilihan lain|More options
+todayPrayers|Shalat hari ini|Today's prayers
+testSection|Coba azan|Try the adhan
 """
 ID,EN={"@@locale":"id"},{"@@locale":"en"}
 for line in T.strip().splitlines():

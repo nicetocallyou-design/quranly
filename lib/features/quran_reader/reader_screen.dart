@@ -7,6 +7,7 @@ import '../../core/native.dart';
 import '../../core/settings.dart';
 import '../../data/quran_repository.dart';
 import '../../data/store.dart';
+import '../../design_system/widgets.dart';
 import '../audio/audio.dart';
 import '../audio/player_bar.dart';
 
@@ -114,23 +115,42 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         context: context,
         showDragHandle: true,
         isScrollControlled: true,
-        builder: (_) => Consumer(builder: (context, ref, _) {
+        builder: (sheet) => Consumer(builder: (context, ref, _) {
           final s = ref.watch(settingsProvider);
           final t = context.t;
-          Widget slider(String label, String key, double min, double max) => ListTile(
-                title: Text(label),
-                subtitle: Slider(value: s.num_(key).clamp(min, max), min: min, max: max, label: s.num_(key).toStringAsFixed(1), onChanged: (v) => s.set(key, v)),
+          Widget slider(String label, String key, double min, double max) => Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 4, 0),
+                child: Row(children: [
+                  SizedBox(width: 120, child: Text(label)),
+                  Expanded(child: Slider(value: s.num_(key).clamp(min, max), min: min, max: max, label: s.num_(key).toStringAsFixed(1), onChanged: (v) => s.set(key, v))),
+                ]),
               );
           Widget toggle(String label, String key) => SwitchListTile(title: Text(label), value: s.get<bool>(key), onChanged: (v) => s.set(key, v));
           return SafeArea(
             child: SingleChildScrollView(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                toggle(t.mushafMode, 'mushaf'),
+                Text(t.readingView, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 12),
+                SegmentedButton<bool>(
+                  showSelectedIcon: false,
+                  segments: [ButtonSegment(value: false, label: Text(t.verseView)), ButtonSegment(value: true, label: Text(t.mushafMode))],
+                  selected: {s.get<bool>('mushaf')},
+                  onSelectionChanged: (v) => s.set('mushaf', v.first),
+                ),
                 toggle(t.translation, 'showTr'),
                 toggle(t.transliteration, 'showTl'),
                 slider(t.arabicSize, 'arabicSize', 22, 52),
                 slider(t.translationSize, 'trSize', 12, 24),
                 slider(t.lineSpacing, 'lineHeight', 1.8, 3),
+                ListTile(
+                  leading: const Icon(Icons.fullscreen_rounded),
+                  title: Text(t.fullScreen),
+                  onTap: () {
+                    Navigator.pop(sheet);
+                    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+                    setState(() => _full = true);
+                  },
+                ),
               ]),
             ),
           );
@@ -177,18 +197,30 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       appBar: _full
           ? null
           : AppBar(
-              title: Text(mushaf ? t.mushafMode : q.surahs[_surah - 1].latin),
+              titleSpacing: 0,
+              // The title doubles as "jump to another verse".
+              title: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: _goTo,
+                child: Tooltip(
+                  message: t.goTo,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Flexible(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(mushaf ? t.mushafMode : q.surahs[_surah - 1].latin, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          Text('${t.currentJuz(q.ayahs[_anchor].juz)} · ${t.page} ${q.ayahs[_anchor].page}', style: Theme.of(context).textTheme.bodySmall),
+                        ]),
+                      ),
+                      const Icon(Icons.expand_more_rounded),
+                    ]),
+                  ),
+                ),
+              ),
               actions: [
-                IconButton(tooltip: t.play, icon: const Icon(Icons.play_circle_outline), onPressed: () => ref.read(audioProvider).play(_surah, q.ayahs[_anchor].surah == _surah ? q.ayahs[_anchor].number : 1)),
-                IconButton(tooltip: t.goTo, icon: const Icon(Icons.shortcut), onPressed: _goTo),
-                IconButton(tooltip: t.readerSettings, icon: const Icon(Icons.text_fields), onPressed: _displaySheet),
-                IconButton(
-                    tooltip: t.fullScreen,
-                    icon: const Icon(Icons.fullscreen),
-                    onPressed: () {
-                      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-                      setState(() => _full = true);
-                    }),
+                IconButton(tooltip: t.play, icon: const Icon(Icons.headphones_rounded), onPressed: () => ref.read(audioProvider).play(_surah, q.ayahs[_anchor].surah == _surah ? q.ayahs[_anchor].number : 1)),
+                IconButton(tooltip: t.readerSettings, icon: const Icon(Icons.text_fields_rounded), onPressed: _displaySheet),
               ],
             ),
       floatingActionButton: _full
@@ -245,11 +277,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
-                Text(a.ref, style: TextStyle(color: theme.colorScheme.secondary, fontWeight: FontWeight.w700)),
-                if (store.bookmarks.contains(i)) Icon(Icons.bookmark, size: 18, color: theme.colorScheme.secondary, semanticLabel: t.bookmark),
-                if (read) Icon(Icons.check, size: 18, color: theme.colorScheme.primary, semanticLabel: t.completed),
+                NumberMark(a.number),
+                const SizedBox(width: 4),
+                if (store.bookmarks.contains(i)) Icon(Icons.bookmark_rounded, size: 18, color: theme.colorScheme.secondary, semanticLabel: t.bookmark),
+                if (read) Icon(Icons.check_circle_rounded, size: 18, color: theme.colorScheme.primary, semanticLabel: t.completed),
                 const Spacer(),
-                IconButton(tooltip: t.play, icon: const Icon(Icons.play_arrow), onPressed: () => ref.read(audioProvider).play(a.surah, a.number)),
+                IconButton(tooltip: t.play, icon: const Icon(Icons.play_arrow_rounded), onPressed: () => ref.read(audioProvider).play(a.surah, a.number)),
+                IconButton(tooltip: t.moreActions, icon: const Icon(Icons.more_horiz_rounded), onPressed: () => _actions(a)),
               ]),
               Text('${displayArabic(a.arabic)} \u06DD${arabicDigits(a.number)}',
                   textDirection: TextDirection.rtl, textAlign: TextAlign.right, style: TextStyle(fontFamily: 'AmiriQuran', fontSize: s.num_('arabicSize'), height: s.num_('lineHeight'))),

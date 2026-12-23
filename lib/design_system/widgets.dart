@@ -65,12 +65,116 @@ class SectionTitle extends StatelessWidget {
   final Widget? trailing;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+        padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
         child: Row(children: [
-          Expanded(child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700))),
+          Expanded(child: Text(text, style: Theme.of(context).textTheme.titleMedium)),
           if (trailing != null) trailing!,
         ]),
       );
+}
+
+/// The heading of a main tab.
+class PageTitle extends StatelessWidget {
+  const PageTitle(this.text, {super.key});
+  final String text;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Semantics(header: true, child: Text(text, style: Theme.of(context).textTheme.headlineMedium)),
+      );
+}
+
+class Panel extends StatelessWidget {
+  const Panel({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.color, this.onTap});
+  final Widget child;
+  final EdgeInsets padding;
+  final Color? color;
+  final VoidCallback? onTap;
+  @override
+  Widget build(BuildContext context) => Card(
+        color: color,
+        child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
+      );
+}
+
+/// Related rows share one card, separated by hairlines.
+class Group extends StatelessWidget {
+  const Group({super.key, required this.children});
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) => Card(
+        child: Column(children: [
+          for (var i = 0; i < children.length; i++) ...[if (i > 0) const Divider(indent: 16, endIndent: 16), children[i]],
+        ]),
+      );
+}
+
+class IconBadge extends StatelessWidget {
+  const IconBadge(this.icon, {super.key, this.size = 40});
+  final IconData icon;
+  final double size;
+  @override
+  Widget build(BuildContext context) {
+    final c = Theme.of(context).colorScheme;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: c.secondaryContainer, borderRadius: BorderRadius.circular(size * .3)),
+      child: Icon(icon, size: size * .55, color: c.onSecondaryContainer),
+    );
+  }
+}
+
+/// A settings or menu row that opens something.
+class NavRow extends StatelessWidget {
+  const NavRow({super.key, required this.icon, required this.title, this.subtitle, required this.onTap});
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => ListTile(
+        leading: IconBadge(icon),
+        title: Text(title, style: Theme.of(context).textTheme.bodyLarge),
+        subtitle: subtitle == null ? null : Text(subtitle!, style: Theme.of(context).textTheme.bodySmall),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: onTap,
+      );
+}
+
+/// Equal-width shortcut buttons with an icon above a short label.
+class ActionTile extends StatelessWidget {
+  const ActionTile({super.key, required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Panel(
+        onTap: onTap,
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          IconBadge(icon, size: 44),
+          const SizedBox(height: 8),
+          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurface)),
+        ]),
+      );
+}
+
+/// A verse or surah number inside the logo's diamond.
+class NumberMark extends StatelessWidget {
+  const NumberMark(this.number, {super.key});
+  final int number;
+  @override
+  Widget build(BuildContext context) {
+    final c = Theme.of(context).colorScheme;
+    return SizedBox.square(
+      dimension: 40,
+      child: Stack(alignment: Alignment.center, children: [
+        Transform.rotate(angle: math.pi / 4, child: Container(width: 27, height: 27, decoration: BoxDecoration(border: Border.all(color: c.secondary, width: 1.2), borderRadius: BorderRadius.circular(5)))),
+        Text('$number', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+      ]),
+    );
+  }
 }
 
 const _left = 'M248 122C224 90 178 74 140 96C104 122 84 176 84 240C84 336 156 408 248 416L248 362C186 354 140 304 140 240C140 200 150 168 170 150C194 136 224 146 248 178Z';
