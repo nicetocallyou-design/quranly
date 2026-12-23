@@ -109,7 +109,7 @@ void main() {
     await tap(find.text('Goal').last, 2000);
     await shot('17-goal-dark');
     await tap(find.text('Home').last, 2000);
-    await tap(find.text('Continue reading').first, 3000);
+    await tap(find.text('Start reading'), 3000);
     await shot('18-reader-dark');
     await back();
 
