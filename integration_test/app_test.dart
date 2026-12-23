@@ -63,7 +63,7 @@ void main() {
     }
 
     await tap(find.text('Amal').last);
-    await tap(find.text('Dzikir'));
+    await tap(find.text('Zikir'));
     await shot('11-dhikr');
     await back();
     await tap(find.text('Lainnya').last);

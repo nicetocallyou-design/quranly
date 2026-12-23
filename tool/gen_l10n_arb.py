@@ -34,7 +34,7 @@ page|Halaman|Page
 ayah|Ayat|Verse
 bookmarks|Penanda|Bookmarks
 search|Cari|Search
-searchHint|Nama surah, 2:255, atau kata terjemahan|Surah name, 2:255, or a translated word
+searchHint|Cari surah, ayat, atau kata|Search surah, verse, or word
 noResults|Tidak ditemukan. Coba kata lain.|Nothing found. Try another word.
 noBookmarks|Belum ada penanda. Ketuk ayat lalu pilih Tandai.|No bookmarks yet. Tap a verse and choose Bookmark.
 verses|{n} ayat|{n} verses

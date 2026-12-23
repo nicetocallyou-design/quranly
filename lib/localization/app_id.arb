@@ -33,7 +33,7 @@
  "ayah": "Ayat",
  "bookmarks": "Penanda",
  "search": "Cari",
- "searchHint": "Nama surah, 2:255, atau kata terjemahan",
+ "searchHint": "Cari surah, ayat, atau kata",
  "noResults": "Tidak ditemukan. Coba kata lain.",
  "noBookmarks": "Belum ada penanda. Ketuk ayat lalu pilih Tandai.",
  "verses": "{n} ayat",

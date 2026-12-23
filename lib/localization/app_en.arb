@@ -47,7 +47,7 @@
  "ayah": "Verse",
  "bookmarks": "Bookmarks",
  "search": "Search",
- "searchHint": "Surah name, 2:255, or a translated word",
+ "searchHint": "Search surah, verse, or word",
  "noResults": "Nothing found. Try another word.",
  "noBookmarks": "No bookmarks yet. Tap a verse and choose Bookmark.",
  "verses": "{n} verses",
