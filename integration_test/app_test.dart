@@ -35,6 +35,8 @@ void main() {
     }
 
     await tester.scrollUntilVisible(find.text('Unduhan audio'), 250, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(find.text('Unduhan audio'));
+    await wait(tester, 800);
     await tester.tap(find.text('Unduhan audio'));
     await wait(tester, 2000);
     expect(find.textContaining('Al-Fatihah'), findsWidgets);
@@ -42,6 +44,8 @@ void main() {
     await wait(tester);
     await tester.scrollUntilVisible(find.byKey(const Key('theme-dark')), -250, scrollable: find.byType(Scrollable).last);
 
+    await tester.ensureVisible(find.byKey(const Key('theme-dark')));
+    await wait(tester, 800);
     await tester.tap(find.byKey(const Key('theme-dark')));
     await wait(tester);
     await tester.tap(find.byKey(const Key('lang-en')));
