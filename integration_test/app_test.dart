@@ -50,7 +50,7 @@ void main() {
     await wait(tester);
     await tester.tap(find.byKey(const Key('lang-en')));
     await wait(tester, 2000);
-    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('Light'), findsOneWidget); // the chip beside the one just tapped, now in English
     await tester.tap(find.text('Home'));
     await wait(tester, 3000);
 
