@@ -25,7 +25,7 @@ void main() {
     await tester.tap(find.text('Mulai membaca'));
     await wait(tester, 3000);
     expect(find.text('Al-Fatihah'), findsWidgets);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await wait(tester);
 
     for (final tab in ["Al-Qur'an", 'Perjalanan', 'Amal', 'Profil']) {
@@ -38,7 +38,7 @@ void main() {
     await tester.tap(find.text('Unduhan audio'));
     await wait(tester, 2000);
     expect(find.textContaining('Al-Fatihah'), findsWidgets);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await wait(tester);
     await tester.scrollUntilVisible(find.byKey(const Key('theme-dark')), -250, scrollable: find.byType(Scrollable).last);
 
