@@ -1,10 +1,15 @@
 name: Inspect adhan audio
 on:
   push:
-    paths: ['tool/fetch_adhan.sh', 'tool/inspect_adhan.py', '.github/workflows/inspect-audio.yml']
+    paths: ['.github/workflows/inspect-audio.yml', 'tool/inspect_adhan.py']
 jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: ./tool/fetch_adhan.sh audio && pip install -q faster-whisper && python tool/inspect_adhan.py audio/*.m4a
+      - run: |
+          mkdir audio && cd audio
+          for u in MakkahAzan/13thNov09IshaAzan_512kb.mp4 MakkahAzan/13thNov09FridayAzan_512kb.mp4 liveMakkah/21stNightAzanAliAhmedMullah.ogg; do
+            curl -fsSL --retry 4 -O "https://archive.org/download/$u" || echo "FAILED $u"
+          done
+      - run: pip install -q faster-whisper && PYTHONUNBUFFERED=1 python tool/inspect_adhan.py audio/*
