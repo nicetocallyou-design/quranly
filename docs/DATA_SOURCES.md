@@ -8,7 +8,7 @@
 | Transliterasi | tanzil.net | idem |
 | Juz, halaman | npm `quran-meta` 7.1.0 | MIT |
 | Murottal per ayat | cdn.islamic.network (AlQuran.cloud): streaming/unduh untuk penggunaan pribadi non-komersial | tidak dibundel di APK |
-| Azan | Wikimedia Commons `Beautiful adhan.ogg` (Adam-synagda), `Adhan.ogg` | CC0 (diunduh saat build) |
+| Azan | Internet Archive `MakkahAzan`: azan Jumat dan azan Subuh Masjidil Haram (diunggah "Maahir", 2009) | Ditandai Public Domain oleh pengunggah; kepemilikan asli tidak bisa diverifikasi (diunduh saat build) |
 | Font | Amiri Quran, Plus Jakarta Sans | SIL OFL 1.1 |
 | Waktu shalat | `com.batoulapps.adhan:adhan:1.2.1` | MIT |
 

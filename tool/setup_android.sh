@@ -21,9 +21,6 @@ dependencies {
 '''
 open(p,'w').write(s)
 PY
-# Adhan recordings (CC0, Wikimedia Commons). Not stored in git.
-raw=android/app/src/main/res/raw
-fetch(){ curl -fsSL --retry 4 -A "QuranlyBuild/1.0 (https://github.com/nicetocallyou-design/quranly)" -o "$2" "https://commons.wikimedia.org/wiki/Special:FilePath/$1"; head -c 4 "$2" | grep -q OggS; }
-fetch Beautiful_adhan.ogg $raw/adhan_full.ogg
-fetch Adhan.ogg $raw/adhan_short.ogg
-ls -l $raw
+# Adhan recordings are downloaded at build time, not stored in git.
+./tool/fetch_adhan.sh android/app/src/main/res/raw
+ls -l android/app/src/main/res/raw
