@@ -77,7 +77,7 @@ class _OnboardingState extends ConsumerState<OnboardingScreen> {
       _ => (
           t.goal,
           Column(children: [
-            Wrap(spacing: 8, children: [for (final n in [1, 2, 3]) ChoiceChip(label: Text(t.times(n)), selected: s.get<int>('khatam') == n, onSelected: (_) => s.set('khatam', n))]),
+            Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [for (final n in [1, 2, 3]) ChoiceChip(label: Text(t.times(n)), selected: s.get<int>('khatam') == n, onSelected: (_) => s.set('khatam', n))]),
             const SizedBox(height: 24),
             const JuzGrid(done: {}),
             const SizedBox(height: 16),

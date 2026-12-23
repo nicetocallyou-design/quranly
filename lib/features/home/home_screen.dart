@@ -38,7 +38,7 @@ class HomeScreen extends ConsumerWidget {
         for (final (i, a) in [
           (Icons.notifications_active_rounded, t.adhan, () => context.push('/adhan')),
           (Icons.headphones_rounded, t.murottal, () => ref.read(audioProvider).resume()),
-          (Icons.touch_app_rounded, t.tasbih, () => context.push('/amal/dhikr')),
+          (Icons.touch_app_rounded, 'Tasbih', () => context.push('/amal/dhikr')),
           (Icons.nightlight_round, t.ramadan, () => context.push('/ramadan')),
         ].indexed) ...[
           if (i > 0) const SizedBox(width: 8),

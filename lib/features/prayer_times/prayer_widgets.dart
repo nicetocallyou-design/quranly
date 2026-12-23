@@ -54,9 +54,9 @@ class PrayerHero extends ConsumerWidget {
                         Expanded(
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 8),
-                            decoration: BoxDecoration(color: times.first[k] == next.time ? Brand.emerald : null, borderRadius: BorderRadius.circular(12)),
+                            decoration: BoxDecoration(color: k == next.key ? Brand.emerald : null, borderRadius: BorderRadius.circular(12)),
                             child: Column(children: [
-                              FittedBox(child: Text(prayerName(t, k), style: TextStyle(fontSize: 11.5, color: times.first[k] == next.time ? Brand.gold : faded))),
+                              FittedBox(child: Text(prayerName(t, k), style: TextStyle(fontSize: 11.5, color: k == next.key ? Brand.gold : faded))),
                               const SizedBox(height: 2),
                               FittedBox(child: Text(clock(times.first[k]!), style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700))),
                             ]),

@@ -35,7 +35,8 @@ void main() {
     await shot('01-onboarding-welcome');
     await tap(find.byKey(const Key('continue')));
     await tap(find.text('Pilih kota'));
-    await tap(find.descendant(of: find.byType(BottomSheet), matching: find.byType(ListTile)).first, 2500);
+    await tester.scrollUntilVisible(find.text('Makassar'), 300, scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)));
+    await tap(find.text('Makassar'), 2500);
     await shot('02-onboarding-location');
     await tap(find.byKey(const Key('continue')));
     await shot('03-onboarding-adhan');
@@ -48,7 +49,7 @@ void main() {
     await tap(find.text('Mulai membaca'), 3000);
     expect(find.text('Al-Fatihah'), findsWidgets);
     await shot('06-reader');
-    await tap(find.byTooltip('Tampilan baca'));
+    await tap(find.byTooltip('Tampilan bacaan'));
     await shot('07-reader-settings');
     await tester.tapAt(const Offset(20, 60));
     await wait(tester);
