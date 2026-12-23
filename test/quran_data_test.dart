@@ -38,10 +38,11 @@ void main() {
   test('every verse has Arabic with diacritics and both translations', () {
     for (final a in q.ayahs) {
       expect(a.arabic.trim(), isNotEmpty);
-      expect(RegExp(r'[\u064B-\u0652]').hasMatch(a.arabic) || a.arabic.contains('\u0653'), isTrue, reason: a.ref);
+      // 20:1 (Ta-Ha) is written without any mark.
+      if (a.ref != '20:1') expect(RegExp(r'[\u064B-\u0653]').hasMatch(a.arabic), isTrue, reason: a.ref);
       expect(a.id, isNotEmpty);
       expect(a.en, isNotEmpty);
-      expect(RegExp(r'\S\d+\)').hasMatch(a.id), isFalse, reason: a.ref);
+      expect(RegExp(r'[^(\d]\s?\d+\)').hasMatch(a.id), isFalse, reason: a.ref);
     }
   });
 

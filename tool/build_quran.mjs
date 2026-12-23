@@ -6,7 +6,7 @@ const meta = await import(pathToFileURL(path.join(nm, 'quran-meta/dist/hafs.js')
 const [ar, id, en, tl] = ['quran.json','quran_id.json','quran_en.json','quran_transliteration.json'].map(read);
 const trName = read('chapters/id/index.json'), enName = read('chapters/en/index.json');
 // Footnote reference numbers ("Kursi-Nya96)") are removed: the footnotes themselves are not shipped.
-const clean = s => s.replace(/(?<=[^\s\d(])\d{1,4}\)/g, '').replace(/\u00AD/g, '').trim();
+const clean = s => s.replace(/(?<=[^\s\d(])\s?\d{1,4}\)/g, '').replace(/\u00AD/g, '').trim();
 const surahs = [], ayahs = [];
 ar.forEach((s, i) => {
   surahs.push([s.id, s.name, s.transliteration, trName[i].translation, enName[i].translation, s.type, s.verses.length, ayahs.length]);
