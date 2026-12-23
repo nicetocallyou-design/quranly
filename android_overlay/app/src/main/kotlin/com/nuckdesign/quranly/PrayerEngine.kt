@@ -29,14 +29,16 @@ object PrayerEngine {
         fun adj(k: String, sign: Int = 1) = sign * base + (p.adjust[k] ?: 0)
         params.adjustments = PrayerAdjustments(adj("fajr"), adj("sunrise", -1), adj("dhuhr"), adj("asr"), adj("maghrib"), adj("isha"))
         val t = PrayerTimes(Coordinates(p.lat, p.lng), DateComponents(year, month, day), params)
+        // adhan 1.2.1 leaves the current clock's milliseconds in its results; times are whole minutes.
+        fun minute(d: java.util.Date) = d.time / 60_000L * 60_000L
         return linkedMapOf(
-            "imsak" to t.fajr.time - 10 * 60_000L,
-            "fajr" to t.fajr.time,
-            "sunrise" to t.sunrise.time,
-            "dhuhr" to t.dhuhr.time,
-            "asr" to t.asr.time,
-            "maghrib" to t.maghrib.time,
-            "isha" to t.isha.time,
+            "imsak" to minute(t.fajr) - 10 * 60_000L,
+            "fajr" to minute(t.fajr),
+            "sunrise" to minute(t.sunrise),
+            "dhuhr" to minute(t.dhuhr),
+            "asr" to minute(t.asr),
+            "maghrib" to minute(t.maghrib),
+            "isha" to minute(t.isha),
         )
     }
 }
