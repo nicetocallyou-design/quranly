@@ -1,0 +1,10 @@
+name: Inspect adhan audio
+on:
+  push:
+    paths: ['tool/fetch_adhan.sh', 'tool/inspect_adhan.py', '.github/workflows/inspect-audio.yml']
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tool/fetch_adhan.sh audio && pip install -q faster-whisper && python tool/inspect_adhan.py audio/*.m4a
