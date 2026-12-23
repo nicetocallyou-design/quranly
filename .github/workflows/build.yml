@@ -1,0 +1,55 @@
+name: Build QURANLY
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: '3.29.3', channel: stable, cache: true}
+      - run: ./tool/setup_android.sh
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: flutter build apk --release
+      - run: cd android && ./gradlew :app:testReleaseUnitTest
+      - name: Check recitation URLs
+        run: ./tool/check_audio.sh
+      - name: Package
+        run: |
+          mkdir out && cp build/app/outputs/flutter-apk/app-release.apk out/quranly-1.0.0.apk
+          zip -qr out/quranly-source.zip . -x 'build/*' '.dart_tool/*' '.git/*' 'out/*' 'android/.gradle/*' 'android/local.properties'
+          cp pubspec.lock out/
+      - uses: actions/upload-artifact@v4
+        with: {name: quranly-release, path: out/}
+  emulator:
+    runs-on: ubuntu-latest
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: {api: [34]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: '3.29.3', channel: stable, cache: true}
+      - run: ./tool/setup_android.sh && flutter pub get && flutter gen-l10n
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          profile: pixel_6
+          script: ./tool/emulator_test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: emulator-api${{ matrix.api }}, path: shots/}

@@ -1,0 +1,369 @@
+{
+ "@@locale": "en",
+ "home": "Home",
+ "quran": "Quran",
+ "journey": "Journey",
+ "amal": "Amal",
+ "profile": "Profile",
+ "greeting": "Assalamu'alaikum",
+ "nextPrayer": "Next prayer",
+ "inTime": "in {time}",
+ "@inTime": {
+  "placeholders": {
+   "time": {
+    "type": "Object"
+   }
+  }
+ },
+ "todaySchedule": "Today's schedule",
+ "todayTarget": "Today's reading",
+ "continueReading": "Continue reading",
+ "startReading": "Start reading",
+ "currentJuz": "Juz {n}",
+ "@currentJuz": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "dailyChecklist": "Daily worship",
+ "murottal": "Recitation",
+ "adhanSettings": "Adhan settings",
+ "prayerTimes": "Prayer times",
+ "setLocation": "Set location",
+ "noLocation": "Set a location to see prayer times.",
+ "fajr": "Fajr",
+ "sunrise": "Sunrise",
+ "dhuhr": "Dhuhr",
+ "asr": "Asr",
+ "maghrib": "Maghrib",
+ "isha": "Isha",
+ "imsak": "Imsak",
+ "tarawih": "Tarawih",
+ "surah": "Surah",
+ "juz": "Juz",
+ "page": "Page",
+ "ayah": "Verse",
+ "bookmarks": "Bookmarks",
+ "search": "Search",
+ "searchHint": "Surah name, 2:255, or a translated word",
+ "noResults": "Nothing found. Try another word.",
+ "noBookmarks": "No bookmarks yet. Tap a verse and choose Bookmark.",
+ "verses": "{n} verses",
+ "@verses": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "meccan": "Meccan",
+ "medinan": "Medinan",
+ "mushafMode": "Mushaf mode",
+ "ayahMode": "Verse mode",
+ "translation": "Translation",
+ "transliteration": "Transliteration",
+ "arabicSize": "Arabic font size",
+ "translationSize": "Translation font size",
+ "lineSpacing": "Line spacing",
+ "readerSettings": "Reading display",
+ "fullScreen": "Full screen",
+ "goTo": "Go to verse",
+ "markReadHere": "Mark read up to here",
+ "markPage": "Mark this page as read",
+ "markedRead": "Reading recorded",
+ "bookmark": "Bookmark",
+ "removeBookmark": "Remove bookmark",
+ "copy": "Copy",
+ "copied": "Copied",
+ "share": "Share",
+ "play": "Play",
+ "pause": "Pause",
+ "stop": "Stop",
+ "previous": "Previous",
+ "next": "Next",
+ "day": "Day {n}",
+ "@day": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "ofDays": "of {n} days",
+ "@ofDays": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "completed": "Completed",
+ "remaining": "Remaining",
+ "juzDone": "{n} juz completed",
+ "@juzDone": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "juzLeft": "{n} juz left",
+ "@juzLeft": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "khatamPercent": "{n}% complete",
+ "@khatamPercent": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "estimated": "Estimated completion: {date}",
+ "@estimated": {
+  "placeholders": {
+   "date": {
+    "type": "Object"
+   }
+  }
+ },
+ "streak": "{n}-day streak",
+ "@streak": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "catchUp": "Your Quran journey is still progressing. Let's adjust today's target and continue.",
+ "redistributed": "Remaining reading is spread over {n} days.",
+ "@redistributed": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "allDone": "Alhamdulillah, your completion goal is done.",
+ "session": "After {prayer}",
+ "@session": {
+  "placeholders": {
+   "prayer": {
+    "type": "Object"
+   }
+  }
+ },
+ "range": "{from} to {to}",
+ "@range": {
+  "placeholders": {
+   "from": {
+    "type": "Object"
+   },
+   "to": {
+    "type": "Object"
+   }
+  }
+ },
+ "markSession": "Mark done",
+ "undoSession": "Undo",
+ "startDate": "Start date",
+ "duration": "Duration (days)",
+ "goal": "Completion goal",
+ "times": "{n} completions",
+ "@times": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "custom": "Custom",
+ "sessions": "Session schedule",
+ "correction": "Correct progress",
+ "correctionHelp": "Tap a juz to mark it done or not done.",
+ "calendar": "Reading calendar",
+ "newCycle": "Start a new challenge",
+ "newCycleConfirm": "Progress for the current challenge will be cleared. Export a backup first if you want to keep it.",
+ "statistics": "Statistics",
+ "totalJuz": "Juz completed",
+ "totalPages": "Pages completed",
+ "totalVerses": "Verses read",
+ "totalSessions": "Reading sessions",
+ "currentStreak": "Current streak",
+ "longestStreak": "Longest streak",
+ "daily": "Daily (14 days)",
+ "weekly": "Weekly (8 weeks)",
+ "monthly": "Monthly (6 months)",
+ "versesUnit": "verses",
+ "prayerTracker": "Daily prayers",
+ "dhikr": "Dhikr",
+ "morningDhikr": "Morning dhikr",
+ "eveningDhikr": "Evening dhikr",
+ "tasbih": "Digital tasbih",
+ "reset": "Reset",
+ "tapToCount": "Tap to count",
+ "duas": "Duas",
+ "duasNote": "Supplications from the Quran",
+ "charity": "Charity",
+ "amount": "Amount (IDR)",
+ "note": "Note",
+ "save": "Save",
+ "cancel": "Cancel",
+ "delete": "Delete",
+ "add": "Add",
+ "monthTotal": "This month",
+ "journal": "Journal",
+ "reflection": "Daily note",
+ "gratitude": "Gratitude",
+ "ramadanReflection": "Ramadan reflection",
+ "privateNote": "Stored only on this device.",
+ "emptyList": "No entries yet.",
+ "ramadan": "Ramadan",
+ "iftarIn": "Iftar in {time}",
+ "@iftarIn": {
+  "placeholders": {
+   "time": {
+    "type": "Object"
+   }
+  }
+ },
+ "imsakIn": "Imsak in {time}",
+ "@imsakIn": {
+  "placeholders": {
+   "time": {
+    "type": "Object"
+   }
+  }
+ },
+ "ramadanCalendar": "Ramadan calendar",
+ "ramadanChecklist": "Ramadan checklist",
+ "fasting": "Fasting",
+ "charityItem": "Charity",
+ "quranItem": "Quran reading",
+ "khatamIn": "{n} days to your completion target",
+ "@khatamIn": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "notRamadan": "It is not Ramadan now. These tools still work.",
+ "location": "Location",
+ "useGps": "Use GPS",
+ "chooseCity": "Choose a city",
+ "manualCoords": "Manual coordinates",
+ "latitude": "Latitude",
+ "longitude": "Longitude",
+ "gpsWhy": "Location is used to calculate prayer times on this device. It is not sent anywhere.",
+ "gpsFail": "Could not get location. Turn on GPS and allow access, or choose a city.",
+ "method": "Calculation method",
+ "asrMethod": "Asr method",
+ "asrShafi": "Shafi'i, Maliki, Hanbali",
+ "asrHanafi": "Hanafi",
+ "adjustments": "Minute adjustments",
+ "hijriAdjust": "Hijri date adjustment",
+ "adhan": "Adhan",
+ "adhanGlobal": "Automatic adhan",
+ "soundFor": "Sound for {prayer}",
+ "@soundFor": {
+  "placeholders": {
+   "prayer": {
+    "type": "Object"
+   }
+  }
+ },
+ "soundFull": "Full adhan",
+ "soundShort": "Short adhan",
+ "soundNotify": "Notification sound",
+ "soundSilent": "Silent notification",
+ "soundCustom": "My own sound",
+ "pickSound": "Choose a sound file",
+ "testAdhan": "Test adhan",
+ "testAlarm": "1-minute alarm test (lock the screen)",
+ "testScheduled": "Test alarm set for 1 minute from now.",
+ "volume": "Adhan volume",
+ "preReminder": "Reminder before prayer",
+ "minutes": "{n} minutes",
+ "@minutes": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "off": "Off",
+ "fajrNote": "The bundled recording is not a Fajr adhan. Choose your own file for the Fajr wording.",
+ "permNotif": "Allow notifications",
+ "permExact": "Allow exact alarms",
+ "permBattery": "Exempt from battery optimisation",
+ "permWhy": "Adhan needs notification and exact-alarm permission. Some phones also restrict background apps.",
+ "granted": "Allowed",
+ "scheduledCount": "{n} alarms scheduled",
+ "@scheduledCount": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "forceStopNote": "Alarms do not ring if the app is force-stopped or the phone is off.",
+ "appearance": "Appearance",
+ "themeLight": "Light",
+ "themeDark": "Dark",
+ "themeSystem": "Follow system",
+ "language": "Language",
+ "audio": "Audio",
+ "qari": "Reciter",
+ "speed": "Playback speed",
+ "quality": "Audio quality",
+ "high": "High",
+ "low": "Data saver",
+ "downloads": "Audio downloads",
+ "downloadSurah": "Download surah",
+ "downloading": "Downloading {n}%",
+ "@downloading": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "downloaded": "Available offline",
+ "audioError": "Audio could not play. Check your connection or download this surah.",
+ "repeatOff": "No repeat",
+ "repeatAyah": "Repeat verse",
+ "repeatSurah": "Repeat surah",
+ "notifications": "Notifications",
+ "quranReminder": "Reading reminder",
+ "sessionReminder": "Session target reminders",
+ "prayerNotif": "Prayer notifications",
+ "ramadanNotif": "Ramadan imsak reminder",
+ "data": "Data",
+ "backup": "Back up data",
+ "restore": "Restore backup",
+ "exportHistory": "Export history (CSV)",
+ "clearCache": "Delete downloaded audio",
+ "done": "Done",
+ "failed": "That did not work. Try again.",
+ "badBackup": "That file is not a QURANLY backup.",
+ "about": "About",
+ "sources": "Data sources and licences",
+ "ob1Title": "One juz, one day",
+ "ob1Body": "Read the Quran consistently, complete it in 30 days, with prayer reminders. Free, no ads, no account.",
+ "obLang": "Choose a language",
+ "obTheme": "Choose an appearance",
+ "obReady": "Your journey is ready",
+ "obReadyBody": "You can change every setting later in Profile.",
+ "skip": "Skip",
+ "continueBtn": "Continue",
+ "begin": "Begin",
+ "close": "Close",
+ "settingsBtn": "Settings"
+}
