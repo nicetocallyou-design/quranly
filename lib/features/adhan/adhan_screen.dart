@@ -83,6 +83,32 @@ class _PermissionCardState extends State<PermissionCard> {
   }
 }
 
+class _VolumeSlider extends StatefulWidget {
+  const _VolumeSlider(this.s);
+  final AppSettings s;
+  @override
+  State<_VolumeSlider> createState() => _VolumeSliderState();
+}
+
+class _VolumeSliderState extends State<_VolumeSlider> {
+  double? _drag;
+  @override
+  Widget build(BuildContext context) {
+    final v = _drag ?? widget.s.num_('volume');
+    // Saved on release: every save reschedules the alarms.
+    return Slider(
+      value: v,
+      divisions: 10,
+      label: '${(v * 100).round()}%',
+      onChanged: (x) => setState(() => _drag = x),
+      onChangeEnd: (x) async {
+        await widget.s.set('volume', x);
+        if (mounted) setState(() => _drag = null);
+      },
+    );
+  }
+}
+
 class AdhanSettings extends StatelessWidget {
   const AdhanSettings(this.s, {super.key});
   final AppSettings s;
@@ -155,7 +181,7 @@ class AdhanSettings extends StatelessWidget {
         )),
       ]),
       SectionTitle(t.volume),
-      Slider(value: s.num_('volume'), label: '${(s.num_('volume') * 100).round()}%', divisions: 10, onChanged: (v) => s.set('volume', v)),
+      _VolumeSlider(s),
       ListTile(
         title: Text(t.preReminder),
         trailing: DropdownButton<int>(

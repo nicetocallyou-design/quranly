@@ -145,6 +145,37 @@ class AudioController extends ChangeNotifier {
     }
   }
 
+  /// Continues from the verse that was last being recited.
+  Future<void> resume() async {
+    final i = _settings.get<int?>('audioAyah');
+    final a = _quran.ayahs[i ?? _settings.get<int>('lastAyah')];
+    await play(a.surah, a.number);
+  }
+
+  /// Surah numbers with files on disk for the current reciter and quality, with their size in bytes.
+  Future<Map<int, int>> downloadedSizes() async {
+    final dir = await _dir(_settings.get<String>('qari'));
+    final sizes = <int, int>{};
+    for (final f in dir.listSync().whereType<File>()) {
+      final n = int.tryParse(f.uri.pathSegments.last.replaceAll('.mp3', ''));
+      if (n == null || !f.path.endsWith('.mp3')) continue;
+      final surah = _quran.ayahs[n - 1].surah;
+      sizes[surah] = (sizes[surah] ?? 0) + f.lengthSync();
+    }
+    return sizes;
+  }
+
+  Future<void> deleteSurah(int surahNumber) async {
+    if (surah == surahNumber) await close();
+    final s = _quran.surahs[surahNumber - 1];
+    final dir = await _dir(_settings.get<String>('qari'));
+    for (var n = 1; n <= s.count; n++) {
+      final f = File('${dir.path}/${s.first + n}.mp3');
+      if (f.existsSync()) await f.delete();
+    }
+    notifyListeners();
+  }
+
   Future<void> clearDownloads() async {
     await close();
     final d = await _dir();

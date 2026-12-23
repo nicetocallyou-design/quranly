@@ -84,6 +84,7 @@ class ProfileScreen extends ConsumerWidget {
             trailing: DropdownButton<double>(value: s.num_('speed'), items: [for (final v in [.75, 1.0, 1.25, 1.5]) DropdownMenuItem(value: v, child: Text('$v×'))], onChanged: (v) => ref.read(audioProvider).setSpeed(v!)),
           ),
           SwitchListTile(title: Text(t.quality), subtitle: Text(s.get<bool>('highQuality') ? t.high : t.low), value: s.get<bool>('highQuality'), onChanged: (v) => s.set('highQuality', v)),
+          link(Icons.download_for_offline_outlined, t.downloads, '/downloads'),
           ListTile(
             leading: const Icon(Icons.delete_sweep_outlined),
             title: Text(t.clearCache),

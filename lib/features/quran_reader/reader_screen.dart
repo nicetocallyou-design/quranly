@@ -22,7 +22,9 @@ class ReaderScreen extends ConsumerStatefulWidget {
 class _ReaderScreenState extends ConsumerState<ReaderScreen> {
   late int _surah = ref.read(quranProvider).ayahs[widget.start].surah;
   late int _anchor = widget.start;
-  late final _pages = PageController(initialPage: ref.read(quranProvider).ayahs[widget.start].page - 1);
+  PageController? _pages;
+  final _tileKeys = <int, GlobalKey>{};
+  final _scrollKey = GlobalKey();
   late final Store _store = ref.read(storeProvider);
   final _opened = DateTime.now();
   bool _full = false;
@@ -38,7 +40,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final seconds = DateTime.now().difference(_opened).inSeconds;
     if (seconds >= 30) _store.addSession(DateTime.now(), seconds);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    _pages.dispose();
+    _pages?.dispose();
     super.dispose();
   }
 
@@ -52,7 +54,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       _surah = a.surah;
       _anchor = i;
     });
-    if (_pages.hasClients) _pages.jumpToPage(a.page - 1);
+    if (_pages?.hasClients ?? false) _pages!.jumpToPage(a.page - 1);
     _remember(i);
   }
 
@@ -163,6 +165,14 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final store = ref.watch(storeProvider);
     final mushaf = s.get<bool>('mushaf');
     final playing = ref.watch(playingAyahProvider).value;
+    if (mushaf) {
+      _pages ??= PageController(initialPage: q.ayahs[_anchor].page - 1);
+    } else if (_pages != null) {
+      // Leaving mushaf mode: reopen at the current place next time.
+      final old = _pages!;
+      _pages = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    }
     return Scaffold(
       appBar: _full
           ? null
@@ -194,7 +204,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       body: SafeArea(
         child: mushaf
             ? PageView.builder(
-                controller: _pages,
+                controller: _pages!,
                 reverse: true, // turn pages right to left, as in a printed mushaf
                 itemCount: 604,
                 onPageChanged: (p) {
@@ -224,6 +234,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       final a = q.ayahs[i];
       final read = store.reads.containsKey(i);
       return Material(
+        key: _tileKeys.putIfAbsent(i, GlobalKey.new),
         color: playing == i ? theme.colorScheme.secondaryContainer : Colors.transparent,
         child: InkWell(
           onTap: () {
@@ -270,14 +281,36 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         );
 
     // Two slivers around a center key open directly at any verse without measuring the ones before it.
-    return CustomScrollView(
-      key: ValueKey('$_surah-$anchor'),
-      center: center,
-      slivers: [
-        SliverList.builder(itemCount: anchor - first + 1, itemBuilder: (_, i) => i == anchor - first ? header() : tile(anchor - 1 - i)),
-        SliverList.builder(key: center, itemCount: end - anchor + 1, itemBuilder: (_, i) => i == end - anchor ? footer() : tile(anchor + i)),
-      ],
+    return NotificationListener<ScrollEndNotification>(
+      key: _scrollKey,
+      onNotification: (_) {
+        _rememberTopVerse(first, end);
+        return false;
+      },
+      child: CustomScrollView(
+        key: ValueKey('$_surah-$anchor'),
+        center: center,
+        slivers: [
+          SliverList.builder(itemCount: anchor - first + 1, itemBuilder: (_, i) => i == anchor - first ? header() : tile(anchor - 1 - i)),
+          SliverList.builder(key: center, itemCount: end - anchor + 1, itemBuilder: (_, i) => i == end - anchor ? footer() : tile(anchor + i)),
+        ],
+      ),
     );
+  }
+
+  /// The first verse whose lower part is still on screen is the reading position.
+  void _rememberTopVerse(int first, int end) {
+    final view = _scrollKey.currentContext?.findRenderObject() as RenderBox?;
+    if (view == null) return;
+    final top = view.localToGlobal(Offset.zero).dy;
+    int? best;
+    for (final e in _tileKeys.entries) {
+      if (e.key < first || e.key >= end) continue;
+      final box = e.value.currentContext?.findRenderObject() as RenderBox?;
+      if (box == null || !box.attached) continue;
+      if (box.localToGlobal(Offset.zero).dy + box.size.height > top + 48 && (best == null || e.key < best)) best = e.key;
+    }
+    if (best != null && best != ref.read(settingsProvider).get<int>('lastAyah')) _remember(best);
   }
 }
 

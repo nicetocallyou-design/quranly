@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/quran_repository.dart';
@@ -42,10 +41,11 @@ final planProvider = Provider<Plan>((ref) {
 
 /// Today's and tomorrow's prayer times, recalculated by native code when settings or the date change.
 final prayerTimesProvider = FutureProvider<List<Map<String, DateTime>>>((ref) async {
-  final s = ref.watch(settingsProvider);
+  // Deliberately narrow: reading position and theme changes must not reschedule alarms.
+  ref.watch(settingsProvider.select((s) => s.nativeRevision));
+  final s = ref.read(settingsProvider);
   final today = ref.watch(todayProvider);
   if (!s.hasLocation) return const [];
-  await s.syncNative();
   final a = await Native.times(today), b = await Native.times(addDays(today, 1));
   return [if (a != null) a, if (b != null) b];
 });

@@ -9,6 +9,7 @@ import '../../data/store.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/widgets.dart';
 import '../../domain/journey.dart';
+import '../audio/audio.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -67,7 +68,7 @@ class HomeScreen extends ConsumerWidget {
       ),
       Wrap(spacing: 8, runSpacing: 8, children: [
         ActionChip(avatar: const Icon(Icons.menu_book_outlined), label: Text(t.quran), onPressed: () => context.go('/quran')),
-        ActionChip(avatar: const Icon(Icons.headphones_outlined), label: Text(t.murottal), onPressed: () => context.push('/read/$last')),
+        ActionChip(avatar: const Icon(Icons.headphones_outlined), label: Text(t.murottal), onPressed: () => ref.read(audioProvider).resume()),
         ActionChip(avatar: const Icon(Icons.notifications_active_outlined), label: Text(t.adhanSettings), onPressed: () => context.push('/adhan')),
         ActionChip(avatar: const Icon(Icons.nightlight_outlined), label: Text(t.ramadan), onPressed: () => context.push('/ramadan')),
       ]),

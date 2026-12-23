@@ -6,6 +6,7 @@ import '../core/native.dart';
 import '../core/settings.dart';
 import '../features/adhan/adhan_screen.dart';
 import '../features/amal/amal_screen.dart';
+import '../features/audio/downloads_screen.dart';
 import '../features/audio/player_bar.dart';
 import '../features/home/home_screen.dart';
 import '../features/journey/journey_screen.dart';
@@ -36,6 +37,7 @@ GoRouter buildRouter(WidgetRef ref) {
       GoRoute(path: '/prayer', builder: (_, _) => const PrayerScreen()),
       GoRoute(path: '/adhan', builder: (_, _) => const AdhanScreen()),
       GoRoute(path: '/ramadan', builder: (_, _) => const RamadanScreen()),
+      GoRoute(path: '/downloads', builder: (_, _) => const DownloadsScreen()),
       GoRoute(path: '/stats', builder: (_, _) => const StatisticsScreen()),
     ],
   );

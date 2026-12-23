@@ -34,6 +34,14 @@ void main() {
       expect(tester.takeException(), isNull, reason: tab);
     }
 
+    await tester.scrollUntilVisible(find.text('Unduhan audio'), 250, scrollable: find.byType(Scrollable).last);
+    await tester.tap(find.text('Unduhan audio'));
+    await wait(tester, 2000);
+    expect(find.textContaining('Al-Fatihah'), findsWidgets);
+    await tester.pageBack();
+    await wait(tester);
+    await tester.scrollUntilVisible(find.byKey(const Key('theme-dark')), -250, scrollable: find.byType(Scrollable).last);
+
     await tester.tap(find.byKey(const Key('theme-dark')));
     await wait(tester);
     await tester.tap(find.byKey(const Key('lang-en')));

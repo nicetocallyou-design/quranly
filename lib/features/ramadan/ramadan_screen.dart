@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../../core/common.dart';
 import '../../core/native.dart';
+import '../../core/settings.dart';
 import '../../data/store.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/widgets.dart';
@@ -28,6 +29,12 @@ Future<List<DateTime>> ramadanDays(DateTime today) async {
   }
   return out;
 }
+
+// Cached per day: the screen rebuilds every second for its countdowns.
+final _ramadanDaysProvider = FutureProvider<List<DateTime>>((ref) {
+  ref.watch(settingsProvider.select((s) => s.nativeRevision));
+  return ramadanDays(ref.watch(todayProvider));
+});
 
 class RamadanScreen extends ConsumerWidget {
   const RamadanScreen({super.key});
@@ -75,10 +82,9 @@ class RamadanScreen extends ConsumerWidget {
           ),
         ),
         SectionTitle(t.ramadanCalendar),
-        FutureBuilder<List<DateTime>>(
-          future: ramadanDays(today),
-          builder: (context, snap) {
-            final days = snap.data ?? const [];
+        Builder(
+          builder: (context) {
+            final days = ref.watch(_ramadanDaysProvider).value ?? const <DateTime>[];
             if (days.isEmpty) return const Center(child: CircularProgressIndicator());
             final current = days.any((d) => daysBetween(d, today) == 0);
             return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

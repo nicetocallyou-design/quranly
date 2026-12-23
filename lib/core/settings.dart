@@ -41,8 +41,15 @@ class AppSettings extends ChangeNotifier {
     _v.addAll(values);
     notifyListeners();
     await _p.setString('settings', jsonEncode(_v));
-    if (values.keys.any(_nativeKeys.contains)) await syncNative();
+    if (values.keys.any(_nativeKeys.contains)) {
+      await syncNative();
+      nativeRevision++;
+      notifyListeners();
+    }
   }
+
+  /// Bumped each time native code has received a changed configuration.
+  int nativeRevision = 0;
 
   static const _nativeKeys = {'lang', 'lat', 'lng', 'place', 'method', 'hanafi', 'adjust', 'hijriAdjust', 'adhanOn', 'adhanPrayers', 'sounds', 'customSound', 'volume', 'preMinutes', 'prayerNotif', 'quranReminder', 'sessionReminder', 'imsakReminder', 'sessions'};
 
