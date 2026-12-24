@@ -50,6 +50,7 @@ jobs:
           api-level: ${{ matrix.api }}
           arch: x86_64
           profile: pixel_6
+          disable-animations: false # the launch animation is part of what we review
           script: ./tool/emulator_test.sh
       - uses: actions/upload-artifact@v4
         if: always()
