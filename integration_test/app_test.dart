@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:quranly/core/native.dart';
@@ -29,15 +30,17 @@ void main() {
 
     Future<void> back() => tap(find.byType(BackButton));
 
+    // Slow the 2.8 s launch animation down so screenshots can catch its stages.
+    timeDilation = 8;
     await app.main();
     await tester.pump();
     await binding.convertFlutterSurfaceToImage();
-    // Frames of the launch animation (timing is approximate on an emulator).
-    for (final (i, ms) in [500, 500, 700].indexed) {
+    for (final (i, ms) in [2000, 4000, 5000].indexed) {
       await wait(tester, ms);
       await binding.takeScreenshot('00-splash-${i + 1}');
     }
-    await wait(tester, 3000);
+    timeDilation = 1;
+    await wait(tester, 4000);
     await shot('01-onboarding-welcome');
     await tap(find.byKey(const Key('continue')));
     await tap(find.text('Pilih kota'));

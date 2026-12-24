@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/common.dart';
@@ -31,10 +32,18 @@ class _QuranlyAppState extends ConsumerState<QuranlyApp> {
       localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
       localeResolutionCallback: (device, supported) => device?.languageCode == 'en' ? const Locale('en') : const Locale('id'),
       routerConfig: _router,
-      builder: (context, child) => Stack(children: [
-        child!,
-        if (_splash) Positioned.fill(child: Splash(onDone: () => setState(() => _splash = false))),
-      ]),
+      builder: (context, child) {
+        // Status and navigation bars follow the theme again once the green splash is gone.
+        final theme = Theme.of(context);
+        final base = theme.brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: base.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: theme.colorScheme.surface, systemNavigationBarIconBrightness: base.statusBarIconBrightness),
+          child: Stack(children: [
+            child!,
+            if (_splash) Positioned.fill(child: Splash(onDone: () => setState(() => _splash = false))),
+          ]),
+        );
+      },
     );
   }
 }
