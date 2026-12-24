@@ -30,8 +30,14 @@ void main() {
     Future<void> back() => tap(find.byType(BackButton));
 
     await app.main();
-    await wait(tester, 4000);
+    await tester.pump();
     await binding.convertFlutterSurfaceToImage();
+    // Frames of the launch animation (timing is approximate on an emulator).
+    for (final (i, ms) in [500, 500, 700].indexed) {
+      await wait(tester, ms);
+      await binding.takeScreenshot('00-splash-${i + 1}');
+    }
+    await wait(tester, 3000);
     await shot('01-onboarding-welcome');
     await tap(find.byKey(const Key('continue')));
     await tap(find.text('Pilih kota'));

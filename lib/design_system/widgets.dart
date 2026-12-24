@@ -177,11 +177,11 @@ class NumberMark extends StatelessWidget {
   }
 }
 
-const _left = 'M248 122C224 90 178 74 140 96C104 122 84 176 84 240C84 336 156 408 248 416L248 362C186 354 140 304 140 240C140 200 150 168 170 150C194 136 224 146 248 178Z';
-const _right = 'M264 122C288 90 334 74 372 96C408 122 428 176 428 240C428 336 356 408 264 416L264 362C326 354 372 304 372 240C372 200 362 168 342 150C318 136 288 146 264 178Z';
-const _dot = 'M256 216L288 248L256 280L224 248Z';
-const _gap = 'M262 300L322 292L446 416L438 484L402 462L364 488Z';
-const _tail = 'M281 309L314 307L430 423L425 459L401 444L375 462Z';
+const _left = 'M248 236C204 196 146 188 92 204C81 207 76 215 76 226L76 368C76 380 84 385 94 382C146 370 204 380 248 414Z';
+const _right = 'M264 236C308 196 366 188 420 204C431 207 436 215 436 226L436 368C436 380 428 385 418 382C366 370 308 380 264 414Z';
+const _backLeft = 'M248 204C214 160 164 140 112 142C103 142 98 148 98 157L98 180C152 172 206 184 248 212Z';
+const _backRight = 'M264 204C298 160 348 140 400 142C409 142 414 148 414 157L414 180C360 172 306 184 264 212Z';
+const _star = 'M256.0 66.0L270.1 80.1L289.9 80.1L289.9 99.9L304.0 114.0L289.9 128.1L289.9 147.9L270.1 147.9L256.0 162.0L241.9 147.9L222.1 147.9L222.1 128.1L208.0 114.0L222.1 99.9L222.1 80.1L241.9 80.1Z';
 
 Path _parse(String d) {
   final p = Path();
@@ -197,10 +197,11 @@ Path _parse(String d) {
   return p;
 }
 
-/// The QURANLY symbol. [open] drives the page-opening reveal (0..1).
+/// The QURANLY symbol: an open mushaf under an eight-point juz star.
+/// [open], [fan] and [star] (0..1) drive the launch animation; 1 is the finished mark.
 class QuranlySymbol extends StatelessWidget {
-  const QuranlySymbol({super.key, this.size = 96, this.open = 1, this.accentOpacity = 1, this.page, this.accent});
-  final double size, open, accentOpacity;
+  const QuranlySymbol({super.key, this.size = 96, this.open = 1, this.fan = 1, this.star = 1, this.page, this.accent});
+  final double size, open, fan, star;
   final Color? page, accent;
   @override
   Widget build(BuildContext context) {
@@ -208,34 +209,50 @@ class QuranlySymbol extends StatelessWidget {
     return Semantics(
       label: 'QURANLY',
       image: true,
-      child: CustomPaint(size: Size.square(size), painter: _SymbolPainter(open, accentOpacity, page ?? (dark ? Brand.ivory : Brand.emerald), accent ?? (dark ? Brand.gold : const Color(0xFFA8894C)))),
+      child: CustomPaint(size: Size.square(size), painter: _SymbolPainter(open, fan, star, page ?? (dark ? Brand.ivory : Brand.emerald), accent ?? (dark ? Brand.gold : const Color(0xFFA8894C)))),
     );
   }
 }
 
 class _SymbolPainter extends CustomPainter {
-  _SymbolPainter(this.open, this.accentOpacity, this.page, this.accent);
-  final double open, accentOpacity;
+  _SymbolPainter(this.open, this.fan, this.star, this.page, this.accent);
+  final double open, fan, star;
   final Color page, accent;
+
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 512);
-    canvas.save();
-    canvas.clipPath(Path.combine(PathOperation.difference, Path()..addRect(const Rect.fromLTWH(0, 0, 512, 512)), _parse(_gap)));
-    for (final d in [_left, _right]) {
+    canvas.translate(0, 16); // optical centre of the mark
+
+    // Back pages lift out from behind the front pages, turning around the spine.
+    final back = Paint()..color = page.withValues(alpha: .55 * fan.clamp(0, 1));
+    for (final (d, side) in [(_backLeft, -1), (_backRight, 1)]) {
       canvas.save();
-      canvas.translate(256, 0);
-      canvas.scale(open, 1);
-      canvas.translate(-256, 0);
-      canvas.drawPath(_parse(d), Paint()..color = page.withValues(alpha: open.clamp(0, 1)));
+      canvas.translate(256, 236);
+      canvas.rotate(side * .16 * (1 - fan));
+      canvas.translate(-256, -236 + 30 * (1 - fan));
+      canvas.drawPath(_parse(d), back);
       canvas.restore();
     }
+
+    // Front pages open from the spine.
+    final front = Paint()..color = page.withValues(alpha: open.clamp(0, 1));
+    canvas.save();
+    canvas.translate(256, 0);
+    canvas.scale(open, 1);
+    canvas.translate(-256, 0);
+    canvas.drawPath(_parse(_left), front);
+    canvas.drawPath(_parse(_right), front);
     canvas.restore();
-    final a = Paint()..color = accent.withValues(alpha: accentOpacity);
-    canvas.drawPath(_parse(_dot), a);
-    canvas.drawPath(_parse(_tail), a);
+
+    // The star rises from the spine and turns into place.
+    canvas.translate(256, 114 + 120 * (1 - star));
+    canvas.rotate((1 - star) * -1.5708);
+    canvas.scale(star.clamp(0, 1.2));
+    canvas.translate(-256, -114);
+    canvas.drawPath(_parse(_star), Paint()..color = accent.withValues(alpha: star.clamp(0, 1)));
   }
 
   @override
-  bool shouldRepaint(_SymbolPainter o) => o.open != open || o.accentOpacity != accentOpacity || o.page != page;
+  bool shouldRepaint(_SymbolPainter o) => o.open != open || o.fan != fan || o.star != star || o.page != page || o.accent != accent;
 }
