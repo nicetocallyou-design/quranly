@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/common.dart';
 import '../../core/settings.dart';
 import '../../design_system/theme.dart';
-import '../../design_system/widgets.dart';
 
 /// Great-circle bearing to the Kaaba, degrees clockwise from true north.
 double qiblaBearing(double lat, double lng) {
