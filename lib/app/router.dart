@@ -12,6 +12,7 @@ import '../features/home/home_screen.dart';
 import '../features/journey/journey_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/prayer_times/prayer_screen.dart';
+import '../features/qibla/qibla.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/quran/quran_screen.dart';
 import '../features/quran_reader/reader_screen.dart';
@@ -34,8 +35,9 @@ GoRouter buildRouter(WidgetRef ref) {
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/read/:ayah', builder: (_, s) {
         final i = int.tryParse(s.pathParameters['ayah']!) ?? 0;
-        return ReaderScreen(key: ValueKey(i), start: i.clamp(0, 6235));
+        return ReaderScreen(key: ValueKey(i), start: i.clamp(0, 6235), target: s.uri.queryParameters['target'] == '1');
       }),
+      GoRoute(path: '/qibla', builder: (_, _) => const QiblaScreen()),
       GoRoute(path: '/prayer', builder: (_, _) => const PrayerScreen()),
       GoRoute(path: '/adhan', builder: (_, _) => const AdhanScreen()),
       GoRoute(path: '/ramadan', builder: (_, _) => const RamadanScreen()),

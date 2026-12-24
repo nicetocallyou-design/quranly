@@ -28,6 +28,20 @@ final todayProvider = Provider<DateTime>((ref) {
   return DateTime(now.year, now.month, now.day);
 });
 
+final hijriProvider = FutureProvider<({int day, int month, int year})?>((ref) {
+  ref.watch(settingsProvider.select((s) => s.nativeRevision));
+  return Native.hijri(ref.watch(todayProvider));
+});
+
+final ramadanProvider = Provider<bool>((ref) => ref.watch(hijriProvider).value?.month == 9);
+
+/// The reading sessions in effect today: Tarawih only exists in Ramadan.
+final sessionsProvider = Provider<List<String>>((ref) {
+  final chosen = ref.watch(settingsProvider).sessions;
+  if (ref.watch(ramadanProvider)) return chosen;
+  return {for (final k in chosen) k == 'tarawih' ? 'isha' : k}.toList();
+});
+
 final planProvider = Provider<Plan>((ref) {
   final s = ref.watch(settingsProvider);
   return buildPlan(ref.watch(quranProvider),
@@ -36,7 +50,7 @@ final planProvider = Provider<Plan>((ref) {
       today: ref.watch(todayProvider),
       khatam: s.get<int>('khatam'),
       days: s.get<int>('days'),
-      sessionCount: s.sessions.length);
+      sessionCount: ref.watch(sessionsProvider).length);
 });
 
 /// Today's and tomorrow's prayer times, recalculated by native code when settings or the date change.

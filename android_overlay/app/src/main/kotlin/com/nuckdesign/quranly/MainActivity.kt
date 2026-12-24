@@ -11,6 +11,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 
@@ -22,6 +23,7 @@ class MainActivity : AudioServiceActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.nuckdesign.quranly/native")
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, "com.nuckdesign.quranly/compass").setStreamHandler(Compass(this))
         channel!!.setMethodCallHandler { call, result ->
             try {
                 when (call.method) {

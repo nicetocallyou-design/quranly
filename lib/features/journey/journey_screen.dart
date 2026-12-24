@@ -26,7 +26,7 @@ class JourneyScreen extends ConsumerWidget {
     final done = completedJuz(q, store.reads, cycle);
     final streak = streaks(store.reads.values, today);
     final date = DateFormat.yMMMd(context.lang);
-    final sessions = s.sessions;
+    final sessions = ref.watch(sessionsProvider);
 
     void sheet(Widget Function(BuildContext) body) => showModalBottomSheet<void>(context: context, showDragHandle: true, isScrollControlled: true, useSafeArea: true, builder: body);
 
@@ -80,7 +80,7 @@ class JourneyScreen extends ConsumerWidget {
                   title: Text(t.session(prayerName(t, sessions[i])), style: theme.textTheme.titleMedium),
                   subtitle: Text(t.range(q.label(seg.positions.first % n), q.label(seg.positions.last % n)), style: theme.textTheme.bodySmall),
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => context.push('/read/${seg.positions.first % n}'),
+                  onTap: () => context.push('/read/${seg.positions.firstWhere((p) => !store.reads.containsKey(p), orElse: () => seg.positions.first) % n}?target=1'),
                 );
               }),
         ]),
@@ -90,7 +90,15 @@ class JourneyScreen extends ConsumerWidget {
         child: Column(children: [
           JuzGrid(
             done: done,
-            onTap: (j) {
+            onTap: (j) async {
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (d) => AlertDialog(content: Text(done.contains(j) ? d.t.juzUnmarkConfirm(j) : d.t.juzMarkConfirm(j)), actions: [
+                  TextButton(onPressed: () => Navigator.pop(d, false), child: Text(d.t.cancel)),
+                  FilledButton(onPressed: () => Navigator.pop(d, true), child: Text(d.t.yes)),
+                ]),
+              );
+              if (ok != true) return;
               final positions = [for (var i = q.juzStart(j); i < q.juzEnd(j); i++) cycle * n + i];
               // Corrections are recorded as earlier reading so they do not count as today's effort.
               done.contains(j) ? store.unmarkRead(positions) : store.markRead(positions, addDays(today, -1));
@@ -124,8 +132,8 @@ class _GoalSheet extends ConsumerWidget {
     final store = ref.watch(storeProvider);
     final today = ref.watch(todayProvider);
     final khatam = s.get<int>('khatam');
-    final sessions = s.sessions;
-    const all = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'tarawih'];
+    final sessions = ref.watch(sessionsProvider);
+    final all = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', if (ref.watch(ramadanProvider)) 'tarawih'];
     return SingleChildScrollView(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Text(t.setGoal, style: Theme.of(context).textTheme.titleLarge),

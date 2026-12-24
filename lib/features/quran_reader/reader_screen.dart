@@ -14,8 +14,10 @@ import '../audio/player_bar.dart';
 const basmalah = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 
 class ReaderScreen extends ConsumerStatefulWidget {
-  const ReaderScreen({super.key, required this.start});
+  const ReaderScreen({super.key, required this.start, this.target = false});
   final int start;
+  /// Opened from today's target: the place reached is remembered separately from free reading.
+  final bool target;
   @override
   ConsumerState<ReaderScreen> createState() => _ReaderScreenState();
 }
@@ -46,7 +48,46 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
   }
 
   void _remember(int i) {
-    if (mounted) ref.read(settingsProvider).set('lastAyah', i);
+    if (!mounted) return;
+    final n = ref.read(quranProvider).ayahs.length;
+    final inTarget = widget.target && ref.read(planProvider).target.positions.any((p) => p % n == i);
+    ref.read(settingsProvider).setAll({'lastAyah': i, if (inTarget) 'targetAyah': i});
+  }
+
+  /// Records today's portion up to [position], with a way back for a mistaken tap.
+  Future<void> _finishThrough(int position) async {
+    final store = ref.read(storeProvider);
+    final fresh = [for (final p in ref.read(planProvider).target.positions) if (p <= position && !store.reads.containsKey(p)) p];
+    if (fresh.isEmpty) return;
+    await store.markRead(fresh, DateTime.now());
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(SnackBar(
+      content: Text(context.t.markedRead),
+      action: SnackBarAction(label: context.t.undoSession, onPressed: () => store.unmarkRead(fresh)),
+    ));
+  }
+
+  /// The button that closes a session, shown right after its last verse.
+  Widget _sessionEnd(int position, String session, bool last) {
+    final t = context.t;
+    final theme = Theme.of(context);
+    final store = ref.read(storeProvider);
+    final done = ref.read(planProvider).target.positions.where((p) => p <= position).every(store.reads.containsKey);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(16)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(last ? t.endOfToday : t.endOfSession(session), textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 10),
+        if (done)
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(Icons.check_circle_rounded, color: theme.colorScheme.primary), const SizedBox(width: 8), Text(t.markedRead)])
+        else
+          FilledButton.icon(onPressed: () => _finishThrough(position), icon: const Icon(Icons.done_all_rounded), label: Text(t.doneHere)),
+      ]),
+    );
   }
 
   void _jump(int i) {
@@ -261,6 +302,17 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final first = surah.first, end = first + surah.count;
     final anchor = _anchor >= first && _anchor < end ? _anchor : first;
     const center = ValueKey('center');
+    // Where each of today's sessions ends, keyed by verse.
+    final plan = ref.watch(planProvider);
+    final names = ref.watch(sessionsProvider);
+    final ends = <int, (int, String, bool)>{};
+    if (plan.target.positions.isNotEmpty) {
+      for (var k = 0; k < plan.sessions.length && k < names.length; k++) {
+        if (plan.sessions[k].isEmpty) continue;
+        final position = plan.sessions[k].positions.last;
+        ends[position % q.ayahs.length] = (position, prayerName(t, names[k]), position == plan.target.positions.last);
+      }
+    }
 
     Widget tile(int i) {
       final a = q.ayahs[i];
@@ -290,6 +342,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
               if (s.get<bool>('showTl')) Padding(padding: const EdgeInsets.only(top: 8), child: Text(a.latin, style: TextStyle(fontSize: s.num_('trSize'), fontStyle: FontStyle.italic, color: theme.colorScheme.secondary))),
               if (s.get<bool>('showTr')) Padding(padding: const EdgeInsets.only(top: 8), child: Text(a.translation(context.lang), style: TextStyle(fontSize: s.num_('trSize'), height: 1.6))),
               const Divider(height: 28),
+              if (ends[i] case final end?) _sessionEnd(end.$1, end.$2, end.$3),
             ]),
           ),
         ),

@@ -41,6 +41,74 @@
  "isha": "Isha",
  "imsak": "Imsak",
  "tarawih": "Tarawih",
+ "continueTarget": "Continue today's reading",
+ "lastRead": "Last read: {v}",
+ "@lastRead": {
+  "placeholders": {
+   "v": {
+    "type": "Object"
+   }
+  }
+ },
+ "endOfSession": "End of the after-{prayer} session",
+ "@endOfSession": {
+  "placeholders": {
+   "prayer": {
+    "type": "Object"
+   }
+  }
+ },
+ "endOfToday": "End of today's reading",
+ "doneHere": "Done, mark as read",
+ "adhanOffTitle": "Adhan is off",
+ "enable": "Turn on",
+ "qibla": "Qibla",
+ "qiblaBearing": "Qibla is {n}° from north",
+ "@qiblaBearing": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "qiblaAligned": "You are facing the qibla",
+ "turnRight": "Turn right {n}°",
+ "@turnRight": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "turnLeft": "Turn left {n}°",
+ "@turnLeft": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "north": "N",
+ "qiblaHint": "Hold the phone flat, away from metal and magnets.",
+ "qiblaCalibrate": "Compass accuracy is low. Move the phone in a figure 8 a few times.",
+ "qiblaNoSensor": "This phone has no compass sensor. Use the angle below with another compass.",
+ "juzMarkConfirm": "Mark Juz {n} as read?",
+ "@juzMarkConfirm": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "juzUnmarkConfirm": "Remove the read mark from Juz {n}?",
+ "@juzUnmarkConfirm": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "yes": "Yes",
  "surah": "Surah",
  "juz": "Juz",
  "page": "Page",

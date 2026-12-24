@@ -37,7 +37,9 @@ object Scheduler {
                 if (adhan || c.prayerNotif) add(i, at, "prayer", p)
                 if (c.preMinutes > 0 && (adhan || c.prayerNotif)) add(10 + i, at - c.preMinutes * 60_000L, "pre", p)
             }
-            if (c.sessionReminder) c.sessions.forEachIndexed { i, s ->
+            // Tarawih only exists in Ramadan; the rest of the year that portion follows Isha.
+            val ramadan = c.hijri(t.getValue("isha"))["m"] == 9
+            if (c.sessionReminder) c.sessions.map { if (it == "tarawih" && !ramadan) "isha" else it }.distinct().forEachIndexed { i, s ->
                 val prayer = if (s == "tarawih") "isha" else s
                 val delay = if (s == "tarawih") 75 else 20
                 t[prayer]?.let { add(20 + i, it + delay * 60_000L, "session", s) }

@@ -64,7 +64,7 @@ ThemeData quranlyTheme(Brightness b) {
         indicatorColor: scheme.secondaryContainer,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith((s) => text(12, s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500))),
-    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(minimumSize: const Size(48, 52), shape: button, textStyle: const TextStyle(fontFamily: 'Jakarta', fontWeight: FontWeight.w700, fontSize: 15))),
+    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(backgroundColor: dark ? Brand.gold : null, foregroundColor: dark ? Brand.deep : null, minimumSize: const Size(48, 52), shape: button, textStyle: const TextStyle(fontFamily: 'Jakarta', fontWeight: FontWeight.w700, fontSize: 15))),
     outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), shape: button, side: BorderSide(color: scheme.outlineVariant))),
     chipTheme: base.chipTheme.copyWith(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)), side: BorderSide(color: scheme.outlineVariant), selectedColor: scheme.secondaryContainer),
     inputDecorationTheme: InputDecorationTheme(

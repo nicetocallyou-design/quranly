@@ -28,6 +28,25 @@ maghrib|Magrib|Maghrib
 isha|Isya|Isha
 imsak|Imsak|Imsak
 tarawih|Tarawih|Tarawih
+continueTarget|Lanjutkan target|Continue today's reading
+lastRead|Terakhir dibaca: {v}|Last read: {v}
+endOfSession|Akhir sesi setelah {prayer}|End of the after-{prayer} session
+endOfToday|Akhir target hari ini|End of today's reading
+doneHere|Selesai, tandai sudah dibaca|Done, mark as read
+adhanOffTitle|Azan belum aktif|Adhan is off
+enable|Aktifkan|Turn on
+qibla|Kiblat|Qibla
+qiblaBearing|Arah kiblat {n}° dari utara|Qibla is {n}° from north
+qiblaAligned|Sudah menghadap kiblat|You are facing the qibla
+turnRight|Putar ke kanan {n}°|Turn right {n}°
+turnLeft|Putar ke kiri {n}°|Turn left {n}°
+north|U|N
+qiblaHint|Letakkan ponsel mendatar, jauh dari logam dan magnet.|Hold the phone flat, away from metal and magnets.
+qiblaCalibrate|Kompas kurang akurat. Gerakkan ponsel membentuk angka 8 beberapa kali.|Compass accuracy is low. Move the phone in a figure 8 a few times.
+qiblaNoSensor|Ponsel ini tidak punya sensor kompas. Gunakan sudut di bawah dengan kompas lain.|This phone has no compass sensor. Use the angle below with another compass.
+juzMarkConfirm|Tandai Juz {n} sudah selesai dibaca?|Mark Juz {n} as read?
+juzUnmarkConfirm|Hapus tanda selesai pada Juz {n}?|Remove the read mark from Juz {n}?
+yes|Ya|Yes
 surah|Surah|Surah
 juz|Juz|Juz
 page|Halaman|Page

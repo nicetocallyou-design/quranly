@@ -34,19 +34,27 @@ class HomeScreen extends ConsumerWidget {
       const PrayerHero(),
       const SizedBox(height: 12),
       const _ReadingCard(),
+      if (!ref.watch(settingsProvider).get<bool>('adhanOn'))
+        Card(
+          color: theme.colorScheme.secondaryContainer,
+          child: ListTile(
+            leading: const Icon(Icons.notifications_off_rounded),
+            title: Text(t.adhanOffTitle),
+            trailing: TextButton(onPressed: () => context.push('/adhan'), child: Text(t.enable)),
+          ),
+        ),
       Row(children: [
         for (final (i, a) in [
           (Icons.notifications_active_rounded, t.adhan, () => context.push('/adhan')),
           (Icons.headphones_rounded, t.murottal, () => ref.read(audioProvider).resume()),
-          (Icons.touch_app_rounded, 'Tasbih', () => context.push('/amal/dhikr')),
-          (Icons.nightlight_round, t.ramadan, () => context.push('/ramadan')),
+          (Icons.touch_app_rounded, t.dhikr, () => context.push('/amal/dhikr')),
+          // Ramadan tools take this spot only during Ramadan; they stay reachable under "More".
+          if (ref.watch(ramadanProvider)) (Icons.nightlight_round, t.ramadan, () => context.push('/ramadan')) else (Icons.explore_rounded, t.qibla, () => context.push('/qibla')),
         ].indexed) ...[
           if (i > 0) const SizedBox(width: 8),
           Expanded(child: ActionTile(icon: a.$1, label: a.$2, onTap: a.$3)),
         ],
       ]),
-      SectionTitle(t.todayPrayers),
-      const PrayerChecklist(),
     ]);
   }
 }
@@ -67,19 +75,27 @@ class _ReadingCard extends ConsumerWidget {
     final first = plan.target.isEmpty ? null : plan.target.positions.first % n;
     final total = plan.target.positions.length;
     final read = plan.target.positions.where(store.reads.containsKey).length;
-    final start = store.reads.isEmpty && last == 0 && first != null ? first : last;
+    // Where today's target continues: never wherever free reading happened to stop.
+    final unread = [for (final p in plan.target.positions) if (!store.reads.containsKey(p)) p];
+    final remembered = s.get<int>('targetAyah');
+    final next = unread.isEmpty ? null : unread.firstWhere((p) => p % n == remembered, orElse: () => unread.first) % n;
+    final started = next != null && (read > 0 || next != first);
     return Panel(
       padding: const EdgeInsets.all(20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(t.todayTarget, style: theme.textTheme.bodySmall),
-        Text(plan.finished ? t.allDone : first == null ? t.completed : t.currentJuz(q.ayahs[first].juz), style: theme.textTheme.headlineSmall),
+        Text(plan.finished ? t.allDone : unread.isEmpty || first == null ? t.completed : t.currentJuz(q.ayahs[first].juz), style: theme.textTheme.headlineSmall),
         if (first != null) Text(t.range(q.label(first), q.label(plan.target.positions.last % n)), style: theme.textTheme.bodyMedium),
         const SizedBox(height: 14),
         LinearProgressIndicator(value: total == 0 ? 1 : read / total, minHeight: 8, borderRadius: BorderRadius.circular(4), color: theme.colorScheme.secondary),
         if (total > 0) Padding(padding: const EdgeInsets.only(top: 6), child: Text(t.versesProgress(read, total), style: theme.textTheme.bodySmall)),
         const SizedBox(height: 16),
-        FilledButton(onPressed: () => context.push('/read/$start'), child: Text(last == 0 ? t.startReading : t.continueReading)),
-        if (last != 0) Padding(padding: const EdgeInsets.only(top: 8), child: Text(q.label(last), textAlign: TextAlign.center, style: theme.textTheme.bodySmall)),
+        if (next != null) FilledButton(onPressed: () => context.push('/read/$next?target=1'), child: Text(started ? t.continueTarget : t.startReading)),
+        if (last != 0 && last != next)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: TextButton(onPressed: () => context.push('/read/$last'), child: Text(t.lastRead(q.label(last)), textAlign: TextAlign.center)),
+          ),
       ]),
     );
   }

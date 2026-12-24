@@ -57,6 +57,7 @@ class ProfileScreen extends ConsumerWidget {
         link(Icons.alarm_rounded, t.reminders, '/settings/reminders'),
       ]),
       Group(children: [
+        link(Icons.explore_rounded, t.qibla, '/qibla'),
         link(Icons.nightlight_round, t.ramadan, '/ramadan'),
         link(Icons.bar_chart_rounded, t.statistics, '/stats'),
         link(Icons.save_rounded, t.dataBackup, '/settings/data'),

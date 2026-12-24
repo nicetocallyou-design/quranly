@@ -75,6 +75,28 @@ void main() {
     await tap(find.text('Zikir'));
     await shot('11-dhikr');
     await back();
+    await tap(find.text('Beranda').last);
+    await tap(find.text('Kiblat'), 3000);
+    expect(find.textContaining('dari utara'), findsOneWidget);
+    await shot('19-qibla');
+    await back();
+    // The end of the first session closes it from inside the reader.
+    await tap(find.text('Target').last);
+    await tap(find.text('Setelah Subuh'), 2000);
+    // The first session runs into Al-Baqarah: move to the next surah, then find the end mark.
+    await tester.scrollUntilVisible(find.text('Berikutnya'), 400, scrollable: find.byType(Scrollable).first);
+    await tap(find.text('Berikutnya'), 2000);
+    await tester.scrollUntilVisible(find.text('Selesai, tandai sudah dibaca'), 600, scrollable: find.byType(Scrollable).first, maxScrolls: 80);
+    await wait(tester, 800);
+    await shot('20-session-end');
+    await tap(find.text('Selesai, tandai sudah dibaca'));
+    expect(find.text('Bacaan dicatat'), findsWidgets);
+    await shot('21-session-done');
+    await back();
+    await wait(tester, 4000);
+    await tap(find.text('Beranda').last);
+    expect(find.text('Lanjutkan target'), findsOneWidget);
+    await shot('22-home-progress');
     await tap(find.text('Lainnya').last);
 
     await tap(find.text('Pengaturan azan'), 2500);
@@ -118,7 +140,7 @@ void main() {
     await tap(find.text('Goal').last, 2000);
     await shot('17-goal-dark');
     await tap(find.text('Home').last, 2000);
-    await tap(find.text('Start reading'), 3000);
+    await tap(find.text("Continue today's reading"), 3000);
     await shot('18-reader-dark');
     await back();
 

@@ -23,7 +23,7 @@ class AppSettings extends ChangeNotifier {
     'customSound': null, 'volume': 1.0, 'preMinutes': 0, 'prayerNotif': true,
     'quranReminder': null, 'sessionReminder': false, 'imsakReminder': false,
     'khatam': 1, 'days': 30, 'start': null, 'sessions': ['fajr', 'dhuhr', 'asr', 'tarawih'],
-    'lastAyah': 0, 'audioAyah': null,
+    'lastAyah': 0, 'targetAyah': -1, 'audioAyah': null,
   };
 
   T get<T>(String k) => _v[k] as T;
