@@ -5,3 +5,4 @@ lib/localization/gen/
 /android/
 *.jks
 *.keystore
+assets/photos/*.jpg

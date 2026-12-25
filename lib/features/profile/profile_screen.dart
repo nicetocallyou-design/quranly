@@ -211,6 +211,9 @@ Packaged by quran-json 3.1.2 (CC BY-SA 4.0)
 Juz and page data: quran-meta 7.1.0 (MIT)
 Recitations: Islamic Network CDN (cdn.islamic.network), free non-commercial use
 Adhan: Masjid al-Haram recordings (Sheikh Ali Ahmed Mulla and Fajr adhan), Internet Archive item MakkahAzan, marked Public Domain by its uploader
+Photos (cropped and darkened), Wikimedia Commons, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0):
+  Al Masjid an Nabawi, by Aymanzaid2
+  Al-Aqsa Mosque (NE exposure), by Godot13
 Fonts: Amiri Quran and Plus Jakarta Sans (SIL OFL 1.1)
 Prayer calculation: adhan-java by Batoul Apps (MIT)
 ''';

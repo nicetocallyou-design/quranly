@@ -24,3 +24,5 @@ PY
 # Adhan recordings are downloaded at build time, not stored in git.
 ./tool/fetch_adhan.sh android/app/src/main/res/raw
 ls -l android/app/src/main/res/raw
+./tool/fetch_photos.sh assets/photos
+ls -l assets/photos

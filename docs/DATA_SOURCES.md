@@ -9,6 +9,8 @@
 | Juz, halaman | npm `quran-meta` 7.1.0 | MIT |
 | Murottal per ayat | cdn.islamic.network (AlQuran.cloud): streaming/unduh untuk penggunaan pribadi non-komersial | tidak dibundel di APK |
 | Azan | Internet Archive `MakkahAzan`: azan Jumat dan azan Subuh Masjidil Haram (diunggah "Maahir", 2009) | Ditandai Public Domain oleh pengunggah; kepemilikan asli tidak bisa diverifikasi (diunduh saat build) |
+| Foto Masjid Nabawi | Wikimedia Commons, [Al Masjid an Nabawi.jpg](https://commons.wikimedia.org/wiki/File:Al_Masjid_an_Nabawi.jpg), Aymanzaid2 | CC BY-SA 4.0; dipotong dan digelapkan (diunduh saat build) |
+| Foto Masjid Al-Qibli (Al-Aqsa) | Wikimedia Commons, "Jerusalem-2013-Temple Mount-Al-Aqsa Mosque (NE exposure).jpg", Godot13 | CC BY-SA 4.0; dipotong dan digelapkan (diunduh saat build) |
 | Font | Amiri Quran, Plus Jakarta Sans | SIL OFL 1.1 |
 | Waktu shalat | `com.batoulapps.adhan:adhan:1.2.1` | MIT |
 

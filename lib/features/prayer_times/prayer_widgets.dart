@@ -18,17 +18,43 @@ class PrayerHero extends ConsumerWidget {
     final now = ref.watch(clockProvider).value ?? DateTime.now();
     final times = ref.watch(prayerTimesProvider).value ?? const [];
     final next = nextPrayer(times, now);
-    const faded = Color(0xFFB9C7BF);
+    const faded = Color(0xFFDCE4DF); // light enough to read over the photo
+    // The two photos swap daily; the prayer screen shows the one Home does not.
+    final nabawi = (now.difference(DateTime(2026)).inDays.isEven) == tappable;
     return Material(
       color: Brand.deep,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: Stack(children: [
+        Positioned.fill(
+          child: Image.asset(
+            nabawi ? 'assets/photos/nabawi.jpg' : 'assets/photos/aqsa.jpg',
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+          ),
+        ),
+        // Clear enough at the top to see the mosque, nearly solid behind the prayer times.
+        Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: const [0, 0.4, 0.75],
+                colors: [Brand.deep.withValues(alpha: 0.25), Brand.deep.withValues(alpha: 0.7), Brand.deep.withValues(alpha: 0.95)],
+              ),
+            ),
+          ),
+        ),
+        Material(
+          type: MaterialType.transparency,
+          child: InkWell(
         onTap: tappable ? () => context.push('/prayer') : null,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
           child: DefaultTextStyle.merge(
-            style: const TextStyle(color: Brand.ivory),
+            style: const TextStyle(color: Brand.ivory, shadows: [Shadow(color: Color(0x99000000), blurRadius: 6)]),
             child: next == null
                 ? Row(children: [
                     const Icon(Icons.location_on_rounded, color: Brand.gold),
@@ -41,7 +67,9 @@ class PrayerHero extends ConsumerWidget {
                       const SizedBox(width: 4),
                       Expanded(child: Text(s.get<String?>('place') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, color: faded))),
                     ]),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 4),
+                    Text(nabawi ? 'Masjid Nabawi, Madinah' : 'Masjid Al-Qibli, Al-Aqsa', textAlign: TextAlign.end, style: const TextStyle(fontSize: 11, color: faded)),
+                    const SizedBox(height: 56),
                     Text(t.nextPrayer, style: const TextStyle(fontSize: 13, color: faded)),
                     Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
                       Expanded(child: Text(prayerName(t, next.key), style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, height: 1.15))),
@@ -66,7 +94,9 @@ class PrayerHero extends ConsumerWidget {
                   ]),
           ),
         ),
-      ),
+          ),
+        ),
+      ]),
     );
   }
 }
