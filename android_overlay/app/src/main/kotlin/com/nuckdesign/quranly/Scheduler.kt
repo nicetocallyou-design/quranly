@@ -18,7 +18,7 @@ object Scheduler {
     data class Alarm(val code: Int, val at: Long, val kind: String, val prayer: String)
 
     /** Pure planning step, unit tested. */
-    fun plan(c: Config, now: Long): List<Alarm> {
+    fun plan(c: Config, now: Long, ramadan: (Long) -> Boolean = { c.hijri(it)["m"] == 9 }): List<Alarm> {
         val out = mutableListOf<Alarm>()
         for (offset in 0 until DAYS) {
             val cal = Calendar.getInstance().apply { timeInMillis = now; add(Calendar.DATE, offset) }
@@ -38,13 +38,15 @@ object Scheduler {
                 if (c.preMinutes > 0 && (adhan || c.prayerNotif)) add(10 + i, at - c.preMinutes * 60_000L, "pre", p)
             }
             // Tarawih only exists in Ramadan; the rest of the year that portion follows Isha.
-            val ramadan = c.hijri(t.getValue("isha"))["m"] == 9
-            if (c.sessionReminder) c.sessions.map { if (it == "tarawih" && !ramadan) "isha" else it }.distinct().forEachIndexed { i, s ->
-                val prayer = if (s == "tarawih") "isha" else s
-                val delay = if (s == "tarawih") 75 else 20
+            if (c.sessionReminder) c.sessions
+                .map { if (it == "tarawih" && !ramadan(t.getValue("isha"))) "isha" else it }
+                .distinct()
+                .forEachIndexed { i, s ->
+                    val prayer = if (s == "tarawih") "isha" else s
+                    val delay = if (s == "tarawih") 75 else 20
                 t[prayer]?.let { add(20 + i, it + delay * 60_000L, "session", s) }
             }
-            if (c.imsakReminder && c.hijri(t.getValue("imsak"))["m"] == 9) add(31, t.getValue("imsak") - 30 * 60_000L, "imsak", "imsak")
+            if (c.imsakReminder && ramadan(t.getValue("imsak"))) add(31, t.getValue("imsak") - 30 * 60_000L, "imsak", "imsak")
         }
         return out
     }

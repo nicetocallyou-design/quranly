@@ -11,9 +11,17 @@ class SchedulerTest {
 
     @Test
     fun noDuplicateRequestCodes() {
-        val plan = Scheduler.plan(config(""""adhanOn":true,"preMinutes":10,"sessionReminder":true,"sessions":["fajr","dhuhr","asr","tarawih"],"quranReminder":1200"""), now)
+        val plan = Scheduler.plan(config(""""adhanOn":true,"preMinutes":10,"sessionReminder":true,"sessions":["fajr","dhuhr","asr","tarawih"],"quranReminder":1200"""), now) { false }
         assertEquals(plan.size, plan.map { it.code }.toSet().size)
         assertTrue(plan.all { it.at > now })
+        assertTrue(plan.none { it.prayer == "tarawih" })
+        assertTrue(plan.any { it.kind == "session" && it.prayer == "isha" })
+    }
+
+    @Test
+    fun tarawihSessionOnlyInRamadan() {
+        val cfg = config(""""sessionReminder":true,"sessions":["tarawih"]""")
+        assertTrue(Scheduler.plan(cfg, now) { true }.any { it.prayer == "tarawih" })
     }
 
     @Test
