@@ -41,6 +41,15 @@
  "isha": "Isha",
  "imsak": "Imsak",
  "tarawih": "Tarawih",
+ "daysToRamadan": "{n} days until Ramadan",
+ "@daysToRamadan": {
+  "placeholders": {
+   "n": {
+    "type": "Object"
+   }
+  }
+ },
+ "ramadanEstimate": "Estimate, pending the official announcement.",
  "continueTarget": "Continue today's reading",
  "lastRead": "Last read: {v}",
  "@lastRead": {

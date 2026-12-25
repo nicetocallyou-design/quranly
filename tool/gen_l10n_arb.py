@@ -28,6 +28,8 @@ maghrib|Magrib|Maghrib
 isha|Isya|Isha
 imsak|Imsak|Imsak
 tarawih|Tarawih|Tarawih
+daysToRamadan|{n} hari menuju Ramadan|{n} days until Ramadan
+ramadanEstimate|Perkiraan. Menunggu sidang isbat.|Estimate, pending the official announcement.
 continueTarget|Lanjutkan target|Continue today's reading
 lastRead|Terakhir dibaca: {v}|Last read: {v}
 endOfSession|Akhir sesi setelah {prayer}|End of the after-{prayer} session

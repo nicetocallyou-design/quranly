@@ -10,6 +10,7 @@ import '../../design_system/theme.dart';
 import '../../design_system/widgets.dart';
 import '../audio/audio.dart';
 import '../prayer_times/prayer_widgets.dart';
+import '../ramadan/ramadan_countdown.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -33,6 +34,7 @@ class HomeScreen extends ConsumerWidget {
       const SizedBox(height: 16),
       const PrayerHero(),
       const SizedBox(height: 12),
+      const RamadanCountdownCard(),
       const _ReadingCard(),
       if (!ref.watch(settingsProvider).get<bool>('adhanOn'))
         Card(

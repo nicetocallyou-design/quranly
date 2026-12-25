@@ -27,6 +27,8 @@
  "isha": "Isya",
  "imsak": "Imsak",
  "tarawih": "Tarawih",
+ "daysToRamadan": "{n} hari menuju Ramadan",
+ "ramadanEstimate": "Perkiraan. Menunggu sidang isbat.",
  "continueTarget": "Lanjutkan target",
  "lastRead": "Terakhir dibaca: {v}",
  "endOfSession": "Akhir sesi setelah {prayer}",

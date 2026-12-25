@@ -54,6 +54,7 @@ void main() {
     await tap(find.byKey(const Key('continue')), 3000);
     expect(find.text("Assalamu'alaikum"), findsOneWidget);
     await shot('05-home');
+    expect(find.textContaining('menuju Ramadan'), findsOneWidget);
 
     await tap(find.text('Mulai membaca'), 3000);
     expect(find.text('Al-Fatihah'), findsWidgets);

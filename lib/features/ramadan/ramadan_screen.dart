@@ -31,7 +31,7 @@ Future<List<DateTime>> ramadanDays(DateTime today) async {
 }
 
 // Cached per day: the screen rebuilds every second for its countdowns.
-final _ramadanDaysProvider = FutureProvider<List<DateTime>>((ref) {
+final ramadanDaysProvider = FutureProvider<List<DateTime>>((ref) {
   ref.watch(settingsProvider.select((s) => s.nativeRevision));
   return ramadanDays(ref.watch(todayProvider));
 });
@@ -84,7 +84,7 @@ class RamadanScreen extends ConsumerWidget {
         SectionTitle(t.ramadanCalendar),
         Builder(
           builder: (context) {
-            final days = ref.watch(_ramadanDaysProvider).value ?? const <DateTime>[];
+            final days = ref.watch(ramadanDaysProvider).value ?? const <DateTime>[];
             if (days.isEmpty) return const Center(child: CircularProgressIndicator());
             final current = days.any((d) => daysBetween(d, today) == 0);
             return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
