@@ -11,6 +11,11 @@
 | Azan | Internet Archive `MakkahAzan`: azan Jumat dan azan Subuh Masjidil Haram (diunggah "Maahir", 2009) | Ditandai Public Domain oleh pengunggah; kepemilikan asli tidak bisa diverifikasi (diunduh saat build) |
 | Foto Masjid Nabawi | Wikimedia Commons, [Al Masjid an Nabawi.jpg](https://commons.wikimedia.org/wiki/File:Al_Masjid_an_Nabawi.jpg), Aymanzaid2 | CC BY-SA 4.0; dipotong dan digelapkan (diunduh saat build) |
 | Foto Masjid Al-Qibli (Al-Aqsa) | Wikimedia Commons, "Jerusalem-2013-Temple Mount-Al-Aqsa Mosque (NE exposure).jpg", Godot13 | CC BY-SA 4.0; dipotong dan digelapkan (diunduh saat build) |
+| Foto masjid Makassar | Wikimedia Commons, "Masjid Al-Markaz Al-Islami Makassar.jpg", Si Gam (Nabil Berri) | CC BY-SA 4.0; dipotong dan digelapkan (diunduh saat build) |
+| Foto masjid Jakarta | Wikimedia Commons, "Masjid Istiqlal Jakarta.jpg", AR El Syarif | CC BY-SA 4.0; dipotong dan digelapkan (diunduh saat build) |
+| Foto masjid Surabaya | Wikimedia Commons, "Masjid Nasional Al-Akbar Surabaya-26.jpg", Indonesiagood | CC BY 4.0; dipotong dan digelapkan (diunduh saat build) |
+| Foto masjid Medan | Wikimedia Commons, "Masjid Raya Al Mashun Medan.jpg", Herusutimbul | CC BY-SA 4.0; dipotong dan digelapkan (diunduh saat build) |
+| Foto masjid Banda Aceh | Wikimedia Commons, "Meuseujid Raya Baiturrahman, Aceh.jpg", Si Gam | CC BY-SA 3.0; dipotong dan digelapkan (diunduh saat build) |
 | Font | Amiri Quran, Plus Jakarta Sans | SIL OFL 1.1 |
 | Waktu shalat | `com.batoulapps.adhan:adhan:1.2.1` | MIT |
 

@@ -6,6 +6,7 @@ import '../../core/settings.dart';
 import '../../data/store.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/widgets.dart';
+import 'hero_photo.dart';
 
 /// The next prayer with its countdown, and today's five times underneath.
 class PrayerHero extends ConsumerWidget {
@@ -19,8 +20,7 @@ class PrayerHero extends ConsumerWidget {
     final times = ref.watch(prayerTimesProvider).value ?? const [];
     final next = nextPrayer(times, now);
     const faded = Color(0xFFDCE4DF); // light enough to read over the photo
-    // The two photos swap daily; the prayer screen shows the one Home does not.
-    final nabawi = (now.difference(DateTime(2026)).inDays.isEven) == tappable;
+    final photo = heroPhoto(s.hasLocation ? s.num_('lat') : null, s.hasLocation ? s.num_('lng') : null, now);
     return Material(
       color: Brand.deep,
       borderRadius: BorderRadius.circular(28),
@@ -28,7 +28,7 @@ class PrayerHero extends ConsumerWidget {
       child: Stack(children: [
         Positioned.fill(
           child: Image.asset(
-            nabawi ? 'assets/photos/nabawi.jpg' : 'assets/photos/aqsa.jpg',
+            photo.asset,
             fit: BoxFit.cover,
             excludeFromSemantics: true,
             errorBuilder: (_, __, ___) => const SizedBox.shrink(),
@@ -68,7 +68,7 @@ class PrayerHero extends ConsumerWidget {
                       Expanded(child: Text(s.get<String?>('place') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, color: faded))),
                     ]),
                     const SizedBox(height: 4),
-                    Text(nabawi ? 'Masjid Nabawi, Madinah' : 'Masjid Al-Qibli, Al-Aqsa', textAlign: TextAlign.end, style: const TextStyle(fontSize: 11, color: faded)),
+                    Text(photo.name, textAlign: TextAlign.end, style: const TextStyle(fontSize: 11, color: faded)),
                     const SizedBox(height: 56),
                     Text(t.nextPrayer, style: const TextStyle(fontSize: 13, color: faded)),
                     Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
