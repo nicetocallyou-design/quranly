@@ -21,19 +21,22 @@ class PrayerHero extends ConsumerWidget {
     final next = nextPrayer(times, now);
     const faded = Color(0xFFDCE4DF); // light enough to read over the photo
     final photo = heroPhoto(s.hasLocation ? s.num_('lat') : null, s.hasLocation ? s.num_('lng') : null, now);
+    final image = ref.watch(heroPhotoFile(photo)).valueOrNull;
     return Material(
       color: Brand.deep,
       borderRadius: BorderRadius.circular(28),
       clipBehavior: Clip.antiAlias,
       child: Stack(children: [
-        Positioned.fill(
-          child: Image.asset(
-            photo.asset,
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
-            errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+        if (image != null)
+          Positioned.fill(
+            child: Image.file(
+              image,
+              key: const Key('heroPhoto'),
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
           ),
-        ),
         // Clear enough at the top to see the mosque, nearly solid behind the prayer times.
         Positioned.fill(
           child: DecoratedBox(
@@ -68,7 +71,7 @@ class PrayerHero extends ConsumerWidget {
                       Expanded(child: Text(s.get<String?>('place') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, color: faded))),
                     ]),
                     const SizedBox(height: 4),
-                    Text(photo.name, textAlign: TextAlign.end, style: const TextStyle(fontSize: 11, color: faded)),
+                    Text(image == null ? '' : photo.name, textAlign: TextAlign.end, style: const TextStyle(fontSize: 11, color: faded)),
                     const SizedBox(height: 56),
                     Text(t.nextPrayer, style: const TextStyle(fontSize: 13, color: faded)),
                     Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [

@@ -53,6 +53,11 @@ void main() {
     await shot('04-onboarding-goal');
     await tap(find.byKey(const Key('continue')), 3000);
     expect(find.text("Assalamu'alaikum"), findsOneWidget);
+    // The mosque photo is downloaded, so give it time to arrive.
+    for (var i = 0; i < 40 && find.byKey(const Key('heroPhoto')).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
     await shot('05-home');
     expect(find.textContaining('menuju Ramadan'), findsOneWidget);
 

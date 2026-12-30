@@ -211,7 +211,7 @@ Packaged by quran-json 3.1.2 (CC BY-SA 4.0)
 Juz and page data: quran-meta 7.1.0 (MIT)
 Recitations: Islamic Network CDN (cdn.islamic.network), free non-commercial use
 Adhan: Masjid al-Haram recordings (Sheikh Ali Ahmed Mulla and Fajr adhan), Internet Archive item MakkahAzan, marked Public Domain by its uploader
-Photos (cropped and darkened), Wikimedia Commons (creativecommons.org/licenses):
+Photos (loaded online, cropped and darkened), Wikimedia Commons (creativecommons.org/licenses):
   Al Masjid an Nabawi, Aymanzaid2, CC BY-SA 4.0
   Al-Aqsa Mosque (NE exposure), Godot13, CC BY-SA 4.0
   Masjid Al-Markaz Al-Islami Makassar, Si Gam (Nabil Berri), CC BY-SA 4.0
