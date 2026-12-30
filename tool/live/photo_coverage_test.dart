@@ -11,18 +11,20 @@ void main() {
     HttpOverrides.global = null; // flutter_test blocks real requests otherwise
     final client = photoClient();
     var found = 0, none = 0, failed = 0;
+    final sources = <String, int>{};
     for (final (name, province, lat, lng) in cities) {
       try {
         final p = await findPhoto(client, lat, lng);
         p == null ? none++ : found++;
-        print('PHOTO|$name|$province|${p?.name ?? '-'}|${p?.credit ?? '-'}');
+        if (p != null) sources[p.source] = (sources[p.source] ?? 0) + 1;
+        print('PHOTO|$name|$province|${p?.source ?? '-'}|${p?.name ?? '-'}|${p?.credit ?? '-'}');
       } catch (e) {
         failed++;
         print('PHOTO|$name|$province|ERROR $e|-');
       }
-      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await Future<void>.delayed(const Duration(milliseconds: 150));
     }
     client.close();
-    print('TOTAL found=$found none=$none failed=$failed of ${cities.length}');
-  }, timeout: const Timeout(Duration(minutes: 25)));
+    print('TOTAL found=$found none=$none failed=$failed of ${cities.length} $sources');
+  }, timeout: const Timeout(Duration(minutes: 45)));
 }

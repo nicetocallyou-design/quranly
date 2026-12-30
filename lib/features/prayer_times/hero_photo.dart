@@ -7,8 +7,9 @@ import 'package:path_provider/path_provider.dart';
 
 import 'cities.dart';
 
-/// A mosque photo on Wikimedia Commons, with the credit its licence requires.
-typedef HeroPhoto = ({Uri url, String name, String credit});
+/// A photo on Wikimedia Commons, with the credit its licence requires.
+/// [source] says which search step found it.
+typedef HeroPhoto = ({Uri url, String name, String credit, String source});
 
 double _km(double aLat, double aLng, double bLat, double bLng) {
   const rad = pi / 180;
@@ -22,17 +23,21 @@ double _km(double aLat, double aLng, double bLat, double bLng) {
   return _km(lat, lng, best.$3, best.$4) <= 200 ? best : null;
 }
 
-HeroPhoto _commons(String file, String name, String credit) =>
-    (url: Uri.https('commons.wikimedia.org', '/wiki/Special:FilePath/$file', {'width': '960'}), name: name, credit: credit);
+HeroPhoto _commons(String file, String name, String credit) => (
+      url: Uri.https('commons.wikimedia.org', '/wiki/Special:FilePath/$file', {'width': '960'}),
+      name: name,
+      credit: credit,
+      source: 'picked',
+    );
 
-/// Hand-picked photos, used close to these mosques instead of searching.
-final _picked = <(double, double, HeroPhoto)>[
-  (-5.135, 119.423, _commons('Masjid_Al-Markaz_Al-Islami_Makassar.jpg', 'Masjid Al-Markaz, Makassar', 'Si Gam (Nabil Berri) · CC BY-SA 4.0')),
-  (-6.170, 106.831, _commons('Masjid_Istiqlal_Jakarta.jpg', 'Masjid Istiqlal, Jakarta', 'AR El Syarif · CC BY-SA 4.0')),
-  (-7.336, 112.715, _commons('Masjid_Nasional_Al-Akbar_Surabaya-26.jpg', 'Masjid Al-Akbar, Surabaya', 'Indonesiagood · CC BY 4.0')),
-  (3.575, 98.687, _commons('Masjid_Raya_Al_Mashun_Medan.jpg', 'Masjid Raya Al-Mashun, Medan', 'Herusutimbul · CC BY-SA 4.0')),
-  (5.554, 95.317, _commons('Meuseujid_Raya_Baiturrahman,_Aceh.jpg', 'Masjid Raya Baiturrahman, Banda Aceh', 'Si Gam · CC BY-SA 3.0')),
-];
+/// Hand-picked photos for these cities, used instead of searching.
+final _picked = <String, HeroPhoto>{
+  'Kota Makassar': _commons('Masjid_Al-Markaz_Al-Islami_Makassar.jpg', 'Masjid Al-Markaz, Makassar', 'Si Gam (Nabil Berri) · CC BY-SA 4.0'),
+  'Kota Jakarta Pusat': _commons('Masjid_Istiqlal_Jakarta.jpg', 'Masjid Istiqlal, Jakarta', 'AR El Syarif · CC BY-SA 4.0'),
+  'Kota Surabaya': _commons('Masjid_Nasional_Al-Akbar_Surabaya-26.jpg', 'Masjid Al-Akbar, Surabaya', 'Indonesiagood · CC BY 4.0'),
+  'Kota Medan': _commons('Masjid_Raya_Al_Mashun_Medan.jpg', 'Masjid Raya Al-Mashun, Medan', 'Herusutimbul · CC BY-SA 4.0'),
+  'Kota Banda Aceh': _commons('Meuseujid_Raya_Baiturrahman,_Aceh.jpg', 'Masjid Raya Baiturrahman, Banda Aceh', 'Si Gam · CC BY-SA 3.0'),
+};
 
 /// Nabawi and Al-Aqsa on alternate days, for places without a photo.
 HeroPhoto fallbackPhoto(DateTime now) => now.difference(DateTime(2026)).inDays.isEven
@@ -40,35 +45,72 @@ HeroPhoto fallbackPhoto(DateTime now) => now.difference(DateTime(2026)).inDays.i
     : _commons('Jerusalem-2013-Temple_Mount-Al-Aqsa_Mosque_(NE_exposure).jpg', 'Masjid Al-Qibli, Al-Aqsa', 'Godot13 · CC BY-SA 4.0');
 
 final _mosque = RegExp('masjid|mesjid|meuseujid|mosque', caseSensitive: false);
-final _archive = RegExp('tropenmuseum|kitlv|collectie|map of|peta |denah|logo', caseSensitive: false);
+final _great = RegExp(r'\b(agung|raya|great|grand)\b', caseSensitive: false);
+final _scenery = RegExp(
+    'pemandangan|panorama|landscape|skyline|pantai|beach|gunung|mount|danau|lake|alun.?alun|kantor bupati|kantor wali ?kota|'
+    r'pendopo|tugu|monumen|jembatan|bridge|air terjun|waterfall|pelabuhan|harbou?r|\bbukit\b|sungai|river|\btaman\b|gerbang|sawah|'
+    r'pulau|island|bandara|airport|rumah adat|istana|keraton|benteng|\bfort\b|\bview\b',
+    caseSensitive: false);
+// Archive scans, maps and emblems, and pictures of disasters or ceremonies, do not belong on the card.
+final _unwanted = RegExp(
+    r'tropenmuseum|kitlv|collectie|\bmaps?\b|\bpeta\b|denah|locator|\blogo\b|lambang|coat of arms|'
+    'banjir|terendam|gempa|kebakaran|longsor|tsunami|korban|reruntuhan|potret|pelantikan|upacara|rapat',
+    caseSensitive: false);
 String _plain(Object? html) => '${html ?? ''}'.replaceAll(RegExp('<[^>]*>'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
 
-/// Picks a photo out of a Commons API answer: a freely licensed landscape JPEG of a mosque
-/// which, when [place] is given, mentions that place in its title or categories.
-HeroPhoto? pickPhoto(Map<String, dynamic> response, String? place) {
+String _bare(String region) => region.replaceFirst(RegExp(r'^(Kab\.|Kota) '), '');
+
+/// Whether [text] names [place] itself, not a neighbour such as "Pasaman Barat" for "Pasaman".
+bool _mentions(String text, String place) {
+  final p = place.toLowerCase();
+  bool word(String w) => RegExp('\\b${RegExp.escape(w)}\\b').hasMatch(text);
+  return word(p) && !cities.map((c) => _bare(c.$1).toLowerCase()).any((o) => o != p && o.contains(p) && word(o));
+}
+
+enum PhotoKind {
+  /// A mosque, naming the place when one is given.
+  mosque,
+
+  /// A landmark or view naming the place.
+  scenery,
+
+  /// An illustration of the place's own Wikipedia article: a mosque, a view, or anything naming it.
+  article,
+}
+
+/// Picks a photo out of a MediaWiki API answer: a freely licensed landscape JPEG of the [kind] wanted.
+HeroPhoto? pickPhoto(Map<String, dynamic> response, String? place, {PhotoKind kind = PhotoKind.mosque, String source = ''}) {
   final pages = ((response['query']?['pages'] as Map?)?.values.toList() ?? [])..sort((a, b) => ((a['index'] ?? 0) as int).compareTo((b['index'] ?? 0) as int));
-  HeroPhoto? first;
+  HeroPhoto? best;
+  var bestScore = -1;
   for (final page in pages) {
     final info = (page['imageinfo'] as List?)?.firstOrNull as Map?;
     if (info == null || info['mime'] != 'image/jpeg' || info['thumburl'] == null) continue;
     final w = info['width'] as int, h = info['height'] as int;
     if (w < 800 || w < h * 1.1 || w > h * 2.6) continue;
     final meta = info['extmetadata'] as Map? ?? {};
-    final title = '${page['title']}'.replaceFirst('File:', '').replaceFirst(RegExp(r'\.jpe?g$', caseSensitive: false), '').replaceAll('_', ' ');
+    final title = '${page['title']}'.replaceFirst(RegExp('^[^:]+:'), '').replaceFirst(RegExp(r'\.jpe?g$', caseSensitive: false), '').replaceAll('_', ' ');
     final about = '$title|${meta['Categories']?['value'] ?? ''}'.toLowerCase();
     final licence = _plain(meta['LicenseShortName']?['value']);
-    if (!_mosque.hasMatch(title) || _archive.hasMatch(about)) continue;
-    if (place != null && !about.contains(place.toLowerCase())) continue;
+    if (_unwanted.hasMatch(about)) continue;
     if (!licence.startsWith('CC') && !licence.startsWith('Public domain')) continue;
+    final mosque = _mosque.hasMatch(title), scenery = _scenery.hasMatch(title), named = place == null || _mentions(about, place);
+    final wanted = switch (kind) {
+      PhotoKind.mosque => mosque && named,
+      PhotoKind.scenery => scenery && named,
+      PhotoKind.article => mosque || scenery || (place != null && named),
+    };
+    if (!wanted) continue;
+    // A great mosque (Agung, Raya) represents a town better than the first hit.
+    final score = mosque ? (_great.hasMatch(title) ? 3 : 2) : (scenery ? 1 : 0);
+    if (score <= bestScore) continue;
     var author = _plain(meta['Artist']?['value']);
     if (author.isEmpty) author = 'Wikimedia Commons';
     if (author.length > 40) author = '${author.substring(0, 39)}…';
-    final photo = (url: Uri.parse(info['thumburl'] as String), name: title, credit: '$author · $licence');
-    // A great mosque (Agung, Raya) represents a town better than the first hit.
-    if (RegExp(r'\b(agung|raya|great|grand)\b', caseSensitive: false).hasMatch(title)) return photo;
-    first ??= photo;
+    best = (url: Uri.parse(info['thumburl'] as String), name: title, credit: '$author · $licence', source: source);
+    bestScore = score;
   }
-  return first;
+  return best;
 }
 
 Future<HttpClientResponse> _get(HttpClient client, Uri url) async =>
@@ -78,29 +120,37 @@ HttpClient photoClient() => HttpClient()
   ..connectionTimeout = const Duration(seconds: 10)
   ..userAgent = 'QURANLY/1.0 (https://github.com/nicetocallyou-design/quranly)'; // Wikimedia asks for one
 
-/// The photo for a location: a picked one nearby, else a search for the town's mosque,
-/// else any mosque photographed within 10 km. Null means nothing suitable exists.
+/// The photo for a location, trying from the closest match outwards: the town's mosque, a mosque
+/// within 10 km, a picture from the town's Wikipedia article, a view of the town, then a great
+/// mosque of the province. Null means nothing suitable exists.
 Future<HeroPhoto?> findPhoto(HttpClient client, double lat, double lng) async {
-  for (final (pLat, pLng, photo) in _picked) {
-    if (_km(lat, lng, pLat, pLng) <= 30) return photo;
-  }
   final region = nearestRegion(lat, lng);
-  final place = region?.$1.replaceFirst(RegExp(r'^(Kab\.|Kota) '), '');
-  Future<HeroPhoto?> query(Map<String, String> generator, String? mustMention) async {
-    final url = Uri.https('commons.wikimedia.org', '/w/api.php', {
+  if (region != null && _picked.containsKey(region.$1)) return _picked[region.$1];
+  Future<HeroPhoto?> query(String source, Map<String, String> generator, String? place,
+      {PhotoKind kind = PhotoKind.mosque, String host = 'commons.wikimedia.org'}) async {
+    final url = Uri.https(host, '/w/api.php', {
       'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': '960',
       'iiextmetadatafilter': 'Artist|LicenseShortName|Categories', ...generator,
     });
     final response = await _get(client, url);
     if (response.statusCode != 200) throw HttpException('${response.statusCode}', uri: url);
-    return pickPhoto(jsonDecode(await response.transform(utf8.decoder).join()) as Map<String, dynamic>, mustMention);
+    return pickPhoto(jsonDecode(await response.transform(utf8.decoder).join()) as Map<String, dynamic>, place, kind: kind, source: source);
   }
 
-  if (place != null) {
-    final found = await query({'generator': 'search', 'gsrsearch': 'masjid $place filetype:bitmap', 'gsrnamespace': '6', 'gsrlimit': '30'}, place);
-    if (found != null) return found;
-  }
-  return query({'generator': 'geosearch', 'ggscoord': '$lat|$lng', 'ggsradius': '10000', 'ggsnamespace': '6', 'ggslimit': '100'}, null);
+  Map<String, String> search(String words) =>
+      {'generator': 'search', 'gsrsearch': '$words filetype:bitmap', 'gsrnamespace': '6', 'gsrlimit': '30'};
+  final nearby = {'generator': 'geosearch', 'ggscoord': '$lat|$lng', 'ggsradius': '10000', 'ggsnamespace': '6', 'ggslimit': '100'};
+
+  if (region == null) return query('nearby', nearby, null);
+  final place = _bare(region.$1);
+  final province = region.$2.replaceFirst(RegExp('^Daerah (Khusus Ibukota|Istimewa) '), '');
+  final article = region.$1.replaceFirst('Kab. ', 'Kabupaten ');
+  return await query('mosque', search('masjid $place'), place) ??
+      await query('nearby', nearby, null) ??
+      await query('article', {'generator': 'images', 'titles': article, 'redirects': '1', 'gimlimit': '100'}, place,
+          kind: PhotoKind.article, host: 'id.wikipedia.org') ??
+      await query('scenery', search(place), place, kind: PhotoKind.scenery) ??
+      await query('province', search('masjid raya $province'), province);
 }
 
 typedef HeroImage = ({File file, String name, String credit});
@@ -111,7 +161,7 @@ final heroImage = FutureProvider.autoDispose.family<HeroImage?, ({double? lat, d
   try {
     final dir = (await getTemporaryDirectory()).path;
     Future<HeroImage?> load(String key, Future<HeroPhoto?> Function() find) async {
-      final file = File('$dir/mosque-$key.jpg'), note = File('$dir/mosque-$key.json');
+      final file = File('$dir/hero2-$key.jpg'), note = File('$dir/hero2-$key.json');
       if (await file.exists() && await note.exists()) {
         final m = jsonDecode(await note.readAsString()) as Map<String, dynamic>;
         return (file: file, name: m['name'] as String, credit: m['credit'] as String);

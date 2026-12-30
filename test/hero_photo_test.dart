@@ -36,6 +36,21 @@ void main() {
     expect(p.credit, 'Budi · CC BY-SA 4.0');
     expect(pickPhoto(a, 'Kendari'), isNull);
   });
+  test('does not take a neighbour, a disaster, or a word that only contains the name', () {
+    final a = _answer([
+      ('Masjid Agung Pasaman Barat', 2000, 1500, 'CC BY 4.0'),
+      ('Masjid terendam banjir Pasaman', 2000, 1500, 'CC BY 4.0'),
+      ('Masjid beragam', 2000, 1500, 'CC BY 4.0'),
+    ]);
+    expect(pickPhoto(a, 'Pasaman'), isNull);
+    expect(pickPhoto(a, 'Agam'), isNull);
+    expect(pickPhoto(a, 'Pasaman Barat')!.name, 'Masjid Agung Pasaman Barat');
+  });
+  test('without a mosque, takes a view of the town', () {
+    final a = _answer([('Peta pantai Kendari', 2000, 1500, 'CC BY 4.0'), ('Teluk dan jembatan Kendari', 2000, 1500, 'CC BY 4.0')]);
+    expect(pickPhoto(a, 'Kendari'), isNull);
+    expect(pickPhoto(a, 'Kendari', kind: PhotoKind.scenery)!.name, 'Teluk dan jembatan Kendari');
+  });
   test('fallback alternates Nabawi and Al-Aqsa', () {
     expect(fallbackPhoto(DateTime(2026, 1, 1)).name, contains('Nabawi'));
     expect(fallbackPhoto(DateTime(2026, 1, 2)).name, contains('Aqsa'));
