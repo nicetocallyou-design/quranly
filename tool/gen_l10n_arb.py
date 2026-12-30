@@ -168,6 +168,7 @@ asrMethod|Metode Asar|Asr method
 asrShafi|Syafi'i, Maliki, Hanbali|Shafi'i, Maliki, Hanbali
 asrHanafi|Hanafi|Hanafi
 adjustments|Koreksi menit|Minute adjustments
+searchCity|Cari kabupaten, kota, atau provinsi|Search regency, city or province
 hijriAdjust|Koreksi tanggal Hijriah|Hijri date adjustment
 adhan|Azan|Adhan
 adhanGlobal|Azan otomatis|Automatic adhan

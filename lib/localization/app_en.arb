@@ -345,6 +345,7 @@
  "asrShafi": "Shafi'i, Maliki, Hanbali",
  "asrHanafi": "Hanafi",
  "adjustments": "Minute adjustments",
+ "searchCity": "Search regency, city or province",
  "hijriAdjust": "Hijri date adjustment",
  "adhan": "Adhan",
  "adhanGlobal": "Automatic adhan",

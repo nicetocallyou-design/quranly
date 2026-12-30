@@ -1,0 +1,14 @@
+name: photo-coverage
+on:
+  workflow_dispatch:
+  push:
+    paths: [lib/features/prayer_times/hero_photo.dart, tool/live/**]
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: 3.29.3, channel: stable, cache: true}
+      - run: flutter pub get
+      - run: flutter test tool/live/photo_coverage_test.dart

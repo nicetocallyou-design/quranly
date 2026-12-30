@@ -44,8 +44,9 @@ void main() {
     await shot('01-onboarding-welcome');
     await tap(find.byKey(const Key('continue')));
     await tap(find.text('Pilih kota'));
-    await tester.scrollUntilVisible(find.text('Makassar'), 300, scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)));
-    await tap(find.text('Makassar'), 2500);
+    await tester.enterText(find.byKey(const Key('citySearch')), 'Makassar');
+    await tester.pump(const Duration(milliseconds: 500));
+    await tap(find.text('Kota Makassar'), 2500);
     await shot('02-onboarding-location');
     await tap(find.byKey(const Key('continue')));
     await shot('03-onboarding-adhan');

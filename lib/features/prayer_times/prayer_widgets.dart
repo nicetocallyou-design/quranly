@@ -20,8 +20,8 @@ class PrayerHero extends ConsumerWidget {
     final times = ref.watch(prayerTimesProvider).value ?? const [];
     final next = nextPrayer(times, now);
     const faded = Color(0xFFDCE4DF); // light enough to read over the photo
-    final photo = heroPhoto(s.hasLocation ? s.num_('lat') : null, s.hasLocation ? s.num_('lng') : null, now);
-    final image = ref.watch(heroPhotoFile(photo)).valueOrNull;
+    final located = s.hasLocation;
+    final image = ref.watch(heroImage((lat: located ? s.num_('lat') : null, lng: located ? s.num_('lng') : null, day: now.difference(DateTime(2026)).inDays))).valueOrNull;
     return Material(
       color: Brand.deep,
       borderRadius: BorderRadius.circular(28),
@@ -30,7 +30,7 @@ class PrayerHero extends ConsumerWidget {
         if (image != null)
           Positioned.fill(
             child: Image.file(
-              image,
+              image.file,
               key: const Key('heroPhoto'),
               fit: BoxFit.cover,
               excludeFromSemantics: true,
@@ -71,7 +71,8 @@ class PrayerHero extends ConsumerWidget {
                       Expanded(child: Text(s.get<String?>('place') ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 13, color: faded))),
                     ]),
                     const SizedBox(height: 4),
-                    Text(image == null ? '' : photo.name, textAlign: TextAlign.end, style: const TextStyle(fontSize: 11, color: faded)),
+                    Text(image == null ? '' : image.name, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, style: const TextStyle(fontSize: 11, color: faded)),
+                    Text(image == null ? '' : 'Foto: ${image.credit}', maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, style: const TextStyle(fontSize: 9, color: faded)),
                     const SizedBox(height: 56),
                     Text(t.nextPrayer, style: const TextStyle(fontSize: 13, color: faded)),
                     Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [

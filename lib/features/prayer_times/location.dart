@@ -3,6 +3,7 @@ import 'package:geolocator/geolocator.dart';
 import '../../core/common.dart';
 import '../../core/settings.dart';
 import 'cities.dart';
+import 'hero_photo.dart';
 
 /// Asks for location only when the user taps the GPS button.
 Future<bool> useGps(AppSettings s) async {
@@ -13,7 +14,7 @@ Future<bool> useGps(AppSettings s) async {
     if (p == LocationPermission.denied || p == LocationPermission.deniedForever) return false;
     final pos = await Geolocator.getLastKnownPosition() ??
         await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 20)));
-    await s.setAll({'lat': pos.latitude, 'lng': pos.longitude, 'place': 'GPS ${pos.latitude.toStringAsFixed(2)}, ${pos.longitude.toStringAsFixed(2)}'});
+    await s.setAll({'lat': pos.latitude, 'lng': pos.longitude, 'place': nearestRegion(pos.latitude, pos.longitude)?.$1 ?? 'GPS ${pos.latitude.toStringAsFixed(2)}, ${pos.longitude.toStringAsFixed(2)}'});
     return true;
   } catch (_) {
     return false;
@@ -43,14 +44,8 @@ class LocationPicker extends StatelessWidget {
         icon: const Icon(Icons.location_city),
         label: Text(t.chooseCity),
         onPressed: () async {
-          final c = await showModalBottomSheet<(String, double, double)>(
-            context: context,
-            showDragHandle: true,
-            builder: (sheet) => ListView(children: [
-              for (final c in [...cities]..sort((a, b) => a.$1.compareTo(b.$1))) ListTile(title: Text(c.$1), onTap: () => Navigator.pop(sheet, c)),
-            ]),
-          );
-          if (c != null) await s.setAll({'lat': c.$2, 'lng': c.$3, 'place': c.$1});
+          final c = await showModalBottomSheet<(String, String, double, double)>(context: context, showDragHandle: true, isScrollControlled: true, builder: (_) => const _CitySheet());
+          if (c != null) await s.setAll({'lat': c.$3, 'lng': c.$4, 'place': c.$1});
         },
       ),
       TextButton(
@@ -77,5 +72,44 @@ class LocationPicker extends StatelessWidget {
         child: Text(t.manualCoords),
       ),
     ]);
+  }
+}
+
+class _CitySheet extends StatefulWidget {
+  const _CitySheet();
+  @override
+  State<_CitySheet> createState() => _CitySheetState();
+}
+
+class _CitySheetState extends State<_CitySheet> {
+  static final _all = [...cities]..sort((a, b) => a.$1.compareTo(b.$1));
+  var _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _query.trim().toLowerCase();
+    final found = [for (final c in _all) if ('${c.$1} ${c.$2}'.toLowerCase().contains(q)) c];
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.7,
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: TextField(
+              key: const Key('citySearch'),
+              decoration: InputDecoration(prefixIcon: const Icon(Icons.search), hintText: context.t.searchCity),
+              onChanged: (v) => setState(() => _query = v),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: found.length,
+              itemBuilder: (_, i) => ListTile(title: Text(found[i].$1), subtitle: Text(found[i].$2), onTap: () => Navigator.pop(context, found[i])),
+            ),
+          ),
+        ]),
+      ),
+    );
   }
 }
