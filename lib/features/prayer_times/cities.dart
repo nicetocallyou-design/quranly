@@ -100,7 +100,7 @@ const cities = <(String, String, double, double)>[
   ('Kota Jambi', 'Jambi', -1.6305, 103.6073),
   ('Kota Sungai Penuh', 'Jambi', -2.0709, 101.3961),
   ('Kab. Ogan Komering Ulu', 'Sumatera Selatan', -4.1657, 104.1978),
-  ('Kab. Ogan Komering', 'Sumatera Selatan', -3.4116, 104.8230),
+  ('Kab. Ogan Komering Ilir', 'Sumatera Selatan', -3.4116, 104.8230),
   ('Kab. Muara Enim', 'Sumatera Selatan', -3.6556, 103.7770),
   ('Kab. Lahat', 'Sumatera Selatan', -3.7782, 103.5505),
   ('Kab. Musi Rawas', 'Sumatera Selatan', -3.2435, 103.0116),

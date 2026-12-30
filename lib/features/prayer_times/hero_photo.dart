@@ -54,7 +54,7 @@ final _scenery = RegExp(
 // Archive scans, maps and emblems, and pictures of disasters or ceremonies, do not belong on the card.
 final _unwanted = RegExp(
     r'tropenmuseum|kitlv|collectie|\bmaps?\b|\bpeta\b|denah|locator|\blogo\b|lambang|coat of arms|'
-    'banjir|terendam|gempa|kebakaran|longsor|tsunami|korban|reruntuhan|potret|pelantikan|upacara|rapat',
+    r'banjir|terendam|gempa|kebakaran|longsor|tsunami|korban|reruntuhan|potret|pelantikan|upacara|rapat|rsud|rumah sakit|\bmall\b',
     caseSensitive: false);
 String _plain(Object? html) => '${html ?? ''}'.replaceAll(RegExp('<[^>]*>'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
 
@@ -121,8 +121,8 @@ HttpClient photoClient() => HttpClient()
   ..userAgent = 'QURANLY/1.0 (https://github.com/nicetocallyou-design/quranly)'; // Wikimedia asks for one
 
 /// The photo for a location, trying from the closest match outwards: the town's mosque, a mosque
-/// within 10 km, a picture from the town's Wikipedia article, a view of the town, then a great
-/// mosque of the province. Null means nothing suitable exists.
+/// within 10 km, a picture from the town's Wikipedia article, a view of the town, a great
+/// mosque of the province, then the closest neighbouring town. Null means nothing suitable exists.
 Future<HeroPhoto?> findPhoto(HttpClient client, double lat, double lng) async {
   final region = nearestRegion(lat, lng);
   if (region != null && _picked.containsKey(region.$1)) return _picked[region.$1];
@@ -144,13 +144,26 @@ Future<HeroPhoto?> findPhoto(HttpClient client, double lat, double lng) async {
   if (region == null) return query('nearby', nearby, null);
   final place = _bare(region.$1);
   final province = region.$2.replaceFirst(RegExp('^Daerah (Khusus Ibukota|Istimewa) '), '');
-  final article = region.$1.replaceFirst('Kab. ', 'Kabupaten ');
-  return await query('mosque', search('masjid $place'), place) ??
+  Future<HeroPhoto?> mosque((String, String, double, double) r, String source) =>
+      query(source, search('masjid ${_bare(r.$1)}'), _bare(r.$1));
+  Future<HeroPhoto?> article((String, String, double, double) r, String source) => query(
+      source, {'generator': 'images', 'titles': r.$1.replaceFirst('Kab. ', 'Kabupaten '), 'redirects': '1', 'gimlimit': '100'}, _bare(r.$1),
+      kind: PhotoKind.article, host: 'id.wikipedia.org');
+
+  final own = await mosque(region, 'mosque') ??
       await query('nearby', nearby, null) ??
-      await query('article', {'generator': 'images', 'titles': article, 'redirects': '1', 'gimlimit': '100'}, place,
-          kind: PhotoKind.article, host: 'id.wikipedia.org') ??
+      await article(region, 'article') ??
       await query('scenery', search(place), place, kind: PhotoKind.scenery) ??
       await query('province', search('masjid raya $province'), province);
+  if (own != null) return own;
+  // Nothing of this town is on Commons: show the closest neighbour, whose name the card displays.
+  final neighbours = cities.where((c) => c.$1 != region.$1).toList()
+    ..sort((a, b) => _km(region.$3, region.$4, a.$3, a.$4).compareTo(_km(region.$3, region.$4, b.$3, b.$4)));
+  for (final other in neighbours.take(4)) {
+    final found = await mosque(other, 'neighbour') ?? await article(other, 'neighbour');
+    if (found != null) return found;
+  }
+  return null;
 }
 
 typedef HeroImage = ({File file, String name, String credit});

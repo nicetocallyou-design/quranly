@@ -17,7 +17,7 @@
 | Foto masjid Medan | Wikimedia Commons, "Masjid Raya Al Mashun Medan.jpg", Herusutimbul | CC BY-SA 4.0; dipotong dan digelapkan (diunduh saat dipakai) |
 | Foto masjid Banda Aceh | Wikimedia Commons, "Meuseujid Raya Baiturrahman, Aceh.jpg", Si Gam | CC BY-SA 3.0; dipotong dan digelapkan (diunduh saat build) |
 | Daftar 514 kabupaten/kota dan koordinat | [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah), Cahya DSN | MIT |
-| Foto daerah lain | Dicari otomatis saat dipakai: masjid daerah itu, ilustrasi artikel Wikipedia Indonesia, pemandangan daerah, lalu masjid raya provinsi (berkas Wikimedia Commons); pembuat dan lisensi ditampilkan di kartu | Hanya CC atau domain publik |
+| Foto daerah lain | Dicari otomatis saat dipakai: masjid daerah itu, ilustrasi artikel Wikipedia Indonesia, pemandangan daerah, masjid raya provinsi, lalu daerah tetangga terdekat (berkas Wikimedia Commons); pembuat dan lisensi ditampilkan di kartu | Hanya CC atau domain publik |
 | Font | Amiri Quran, Plus Jakarta Sans | SIL OFL 1.1 |
 | Waktu shalat | `com.batoulapps.adhan:adhan:1.2.1` | MIT |
 

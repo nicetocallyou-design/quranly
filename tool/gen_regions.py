@@ -10,6 +10,8 @@ for line in open(sys.argv[1], encoding='utf-8'):
         continue
     code, name, lat, lng = m.groups()
     name = name.replace("''", "'")
+    if code == '16.02':
+        name = 'Kabupaten Ogan Komering Ilir'  # truncated in this file, complete in db/wilayah.sql
     if '.' not in code:
         provinces[code] = name
     else:
