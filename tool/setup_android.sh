@@ -19,6 +19,22 @@ dependencies {
     testImplementation("org.json:json:20240303")
 }
 '''
+# Release signing uses the owner's permanent key when CI provides it; without it, the debug key.
+s=s.replace('    buildTypes {','''    signingConfigs {
+        System.getenv("KEYSTORE_FILE")?.let { path ->
+            create("owner") {
+                storeFile = file(path)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = "quranly"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {''',1)
+line='signingConfig = signingConfigs.getByName("debug")'
+assert line in s, 'Flutter template changed: signing line not found'
+s=s.replace(line,'signingConfig = signingConfigs.findByName("owner") ?: signingConfigs.getByName("debug")')
 open(p,'w').write(s)
 PY
 # Adhan recordings are downloaded at build time, not stored in git.

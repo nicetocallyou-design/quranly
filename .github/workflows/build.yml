@@ -16,8 +16,22 @@ jobs:
       - run: flutter gen-l10n
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build apk --release
+      - name: Load the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/quranly.p12"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/quranly.p12" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "::error::A release needs the KEYSTORE_BASE64 and KEYSTORE_PASSWORD secrets" && exit 1
+          fi
+      - run: flutter build apk --release --build-number=${{ github.run_number }}
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       - run: cd android && ./gradlew :app:testReleaseUnitTest
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       - name: Check recitation URLs
         run: ./tool/check_audio.sh
       - name: Package
@@ -63,3 +77,19 @@ jobs:
           mkdir /tmp/pub && cp shots/*.png /tmp/pub/ && cd /tmp/pub
           git init -q -b screenshots && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots of ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" screenshots
+  # Pushing a tag such as v1.0.0 publishes a public download page, only after build and emulator tests pass.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, emulator]
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: quranly-release, path: out}
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv out/quranly-1.0.0.apk "out/quranly-${GITHUB_REF_NAME#v}.apk"
+          gh release create "$GITHUB_REF_NAME" out/quranly-*.apk --repo "$GITHUB_REPOSITORY" --title "QURANLY ${GITHUB_REF_NAME#v}" \
+            --notes "Aplikasi Al-Qur'an gratis, tanpa iklan. Android 8.0 ke atas. Designed & Developed by NUCK DESIGN."
