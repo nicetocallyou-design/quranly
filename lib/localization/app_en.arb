@@ -338,7 +338,7 @@
  "manualCoords": "Manual coordinates",
  "latitude": "Latitude",
  "longitude": "Longitude",
- "gpsWhy": "Location is used to calculate prayer times on this device. It is not sent anywhere.",
+ "gpsWhy": "Prayer times are calculated on this device. For the town name and photo, coordinates are sent to Android's map service (Google) and Wikimedia.",
  "gpsFail": "Could not get location. Turn on GPS and allow access, or choose a city.",
  "method": "Calculation method",
  "asrMethod": "Asr method",

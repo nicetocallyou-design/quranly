@@ -21,7 +21,7 @@ class PrayerHero extends ConsumerWidget {
     final next = nextPrayer(times, now);
     const faded = Color(0xFFDCE4DF); // light enough to read over the photo
     final located = s.hasLocation;
-    final image = ref.watch(heroImage((lat: located ? s.num_('lat') : null, lng: located ? s.num_('lng') : null, day: now.difference(DateTime(2026)).inDays))).valueOrNull;
+    final image = ref.watch(heroImage((lat: located ? s.num_('lat') : null, lng: located ? s.num_('lng') : null, place: s.get<String?>('place'), day: now.difference(DateTime(2026)).inDays))).valueOrNull;
     return Material(
       color: Brand.deep,
       borderRadius: BorderRadius.circular(28),

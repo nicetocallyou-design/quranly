@@ -160,7 +160,7 @@
  "manualCoords": "Koordinat manual",
  "latitude": "Lintang",
  "longitude": "Bujur",
- "gpsWhy": "Lokasi dipakai untuk menghitung waktu shalat di perangkat ini. Tidak dikirim ke mana pun.",
+ "gpsWhy": "Waktu shalat dihitung di perangkat ini. Untuk nama kota dan foto, koordinat dikirim ke layanan peta Android (Google) dan Wikimedia.",
  "gpsFail": "Lokasi tidak didapat. Nyalakan GPS dan izinkan akses, atau pilih kota.",
  "method": "Metode perhitungan",
  "asrMethod": "Metode Asar",

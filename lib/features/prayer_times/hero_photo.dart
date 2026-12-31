@@ -123,8 +123,9 @@ HttpClient photoClient() => HttpClient()
 /// The photo for a location, trying from the closest match outwards: the town's mosque, a mosque
 /// within 10 km, a picture from the town's Wikipedia article, a view of the town, a great
 /// mosque of the province, then the closest neighbouring town. Null means nothing suitable exists.
-Future<HeroPhoto?> findPhoto(HttpClient client, double lat, double lng) async {
-  final region = nearestRegion(lat, lng);
+Future<HeroPhoto?> findPhoto(HttpClient client, double lat, double lng, {String? name}) async {
+  // The named town wins over the nearest one, so the photo matches the label on the card.
+  final region = cities.where((c) => c.$1 == name).firstOrNull ?? nearestRegion(lat, lng);
   if (region != null && _picked.containsKey(region.$1)) return _picked[region.$1];
   Future<HeroPhoto?> query(String source, Map<String, String> generator, String? place,
       {PhotoKind kind = PhotoKind.mosque, String host = 'commons.wikimedia.org'}) async {
@@ -169,7 +170,7 @@ Future<HeroPhoto?> findPhoto(HttpClient client, double lat, double lng) async {
 typedef HeroImage = ({File file, String name, String credit});
 
 /// The photo for a location and day, cached after the first download. Null while offline.
-final heroImage = FutureProvider.autoDispose.family<HeroImage?, ({double? lat, double? lng, int day})>((ref, at) async {
+final heroImage = FutureProvider.autoDispose.family<HeroImage?, ({double? lat, double? lng, String? place, int day})>((ref, at) async {
   final client = photoClient();
   try {
     final dir = (await getTemporaryDirectory()).path;
@@ -193,7 +194,7 @@ final heroImage = FutureProvider.autoDispose.family<HeroImage?, ({double? lat, d
     HeroImage? local;
     if (at.lat != null && at.lng != null) {
       try {
-        local = await load('${at.lat!.toStringAsFixed(2)}_${at.lng!.toStringAsFixed(2)}', () => findPhoto(client, at.lat!, at.lng!));
+        local = await load('${at.lat!.toStringAsFixed(2)}_${at.lng!.toStringAsFixed(2)}_${at.place}', () => findPhoto(client, at.lat!, at.lng!, name: at.place));
       } catch (_) {} // fall through to the fallback, which may already be cached
     }
     final now = DateTime(2026).add(Duration(days: at.day));

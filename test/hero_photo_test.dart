@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quranly/features/prayer_times/cities.dart';
 import 'package:quranly/features/prayer_times/hero_photo.dart';
+import 'package:quranly/features/prayer_times/place_name.dart';
 
 Map<String, dynamic> _answer(List<(String, int, int, String)> files) => {
       'query': {
@@ -50,6 +51,14 @@ void main() {
     final a = _answer([('Peta pantai Kendari', 2000, 1500, 'CC BY 4.0'), ('Teluk dan jembatan Kendari', 2000, 1500, 'CC BY 4.0')]);
     expect(pickPhoto(a, 'Kendari'), isNull);
     expect(pickPhoto(a, 'Kendari', kind: PhotoKind.scenery)!.name, 'Teluk dan jembatan Kendari');
+  });
+  test('turns geocoder answers into the listed kabupaten or kota', () {
+    expect(matchRegion('Kabupaten Gowa', -5.2, 119.45), 'Kab. Gowa');
+    expect(matchRegion('Gowa Regency', -5.2, 119.45), 'Kab. Gowa');
+    expect(matchRegion('Kota Bandung', -6.9, 107.6), 'Kota Bandung');
+    expect(matchRegion('Kabupaten Bandung', -6.9, 107.6), 'Kab. Bandung');
+    expect(matchRegion('Kabupaten Kotabaru', -3.0, 116.0), 'Kab. Kotabaru');
+    expect(matchRegion('Makkah', 21.4, 39.8), isNull);
   });
   test('fallback alternates Nabawi and Al-Aqsa', () {
     expect(fallbackPhoto(DateTime(2026, 1, 1)).name, contains('Nabawi'));

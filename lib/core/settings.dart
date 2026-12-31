@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../features/prayer_times/hero_photo.dart';
+import '../features/prayer_times/place_name.dart';
 import 'native.dart';
 
 const prayerKeys = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
@@ -11,6 +13,10 @@ class AppSettings extends ChangeNotifier {
   AppSettings(this._p) {
     final raw = _p.getString('settings');
     if (raw != null) _v.addAll(jsonDecode(raw) as Map<String, dynamic>);
+    // Older versions saved coordinates as the place name.
+    if (hasLocation && RegExp(r'^(GPS )?-?\d+\.\d+, -?\d+\.\d+$').hasMatch(_v['place'] as String? ?? '')) {
+      _v['place'] = nearestRegion(num_('lat'), num_('lng'))?.$1 ?? unnamedPlace;
+    }
   }
   final SharedPreferences _p;
   final Map<String, dynamic> _v = {

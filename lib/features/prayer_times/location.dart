@@ -3,7 +3,7 @@ import 'package:geolocator/geolocator.dart';
 import '../../core/common.dart';
 import '../../core/settings.dart';
 import 'cities.dart';
-import 'hero_photo.dart';
+import 'place_name.dart';
 
 /// Asks for location only when the user taps the GPS button.
 Future<bool> useGps(AppSettings s) async {
@@ -14,7 +14,7 @@ Future<bool> useGps(AppSettings s) async {
     if (p == LocationPermission.denied || p == LocationPermission.deniedForever) return false;
     final pos = await Geolocator.getLastKnownPosition() ??
         await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 20)));
-    await s.setAll({'lat': pos.latitude, 'lng': pos.longitude, 'place': nearestRegion(pos.latitude, pos.longitude)?.$1 ?? 'GPS ${pos.latitude.toStringAsFixed(2)}, ${pos.longitude.toStringAsFixed(2)}'});
+    await s.setAll({'lat': pos.latitude, 'lng': pos.longitude, 'place': await placeName(pos.latitude, pos.longitude)});
     return true;
   } catch (_) {
     return false;
@@ -64,7 +64,7 @@ class LocationPicker extends StatelessWidget {
           );
           final a = double.tryParse(lat.text.replaceAll(',', '.')), b = double.tryParse(lng.text.replaceAll(',', '.'));
           if (ok == true && a != null && b != null && a.abs() <= 65 && b.abs() <= 180) {
-            await s.setAll({'lat': a, 'lng': b, 'place': '${a.toStringAsFixed(2)}, ${b.toStringAsFixed(2)}'});
+            await s.setAll({'lat': a, 'lng': b, 'place': await placeName(a, b)});
           } else if (ok == true && context.mounted) {
             context.toast(context.t.failed);
           }

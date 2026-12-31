@@ -161,7 +161,7 @@ chooseCity|Pilih kota|Choose a city
 manualCoords|Koordinat manual|Manual coordinates
 latitude|Lintang|Latitude
 longitude|Bujur|Longitude
-gpsWhy|Lokasi dipakai untuk menghitung waktu shalat di perangkat ini. Tidak dikirim ke mana pun.|Location is used to calculate prayer times on this device. It is not sent anywhere.
+gpsWhy|Waktu shalat dihitung di perangkat ini. Untuk nama kota dan foto, koordinat dikirim ke layanan peta Android (Google) dan Wikimedia.|Prayer times are calculated on this device. For the town name and photo, coordinates are sent to Android's map service (Google) and Wikimedia.
 gpsFail|Lokasi tidak didapat. Nyalakan GPS dan izinkan akses, atau pilih kota.|Could not get location. Turn on GPS and allow access, or choose a city.
 method|Metode perhitungan|Calculation method
 asrMethod|Metode Asar|Asr method
