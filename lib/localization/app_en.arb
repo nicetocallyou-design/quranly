@@ -395,6 +395,7 @@
  "permNotif": "Allow notifications",
  "permExact": "Allow exact alarms",
  "permBattery": "Exempt from battery optimisation",
+ "permVolume": "Alarm volume is zero, tap to raise it",
  "permWhy": "Adhan needs notification and exact-alarm permission. Some phones also restrict background apps.",
  "granted": "Allowed",
  "scheduledCount": "{n} alarms scheduled",
@@ -405,7 +406,7 @@
    }
   }
  },
- "forceStopNote": "Alarms do not ring if the app is force-stopped or the phone is off.",
+ "forceStopNote": "The adhan uses the alarm volume. Alarms do not ring if the app is force-stopped or the phone is off. On Xiaomi, Oppo, Vivo and Realme, also turn on Autostart for Quranly.",
  "appearance": "Appearance",
  "themeLight": "Light",
  "themeDark": "Dark",

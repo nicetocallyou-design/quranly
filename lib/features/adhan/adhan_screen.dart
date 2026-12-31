@@ -78,7 +78,7 @@ class _PermissionCardState extends State<PermissionCard> with WidgetsBindingObse
       builder: (context, snap) {
         final p = snap.data;
         if (p == null) return const SizedBox.shrink();
-        final missing = [('notifications', t.permNotif), ('exact', t.permExact), ('battery', t.permBattery)].where((e) => p[e.$1] != true).toList();
+        final missing = [('notifications', t.permNotif), ('exact', t.permExact), ('battery', t.permBattery), ('volume', t.permVolume)].where((e) => p[e.$1] != true).toList();
         if (missing.isEmpty) {
           return Card(child: ListTile(leading: Icon(Icons.check_circle_rounded, color: theme.colorScheme.primary), title: Text(t.permReady)));
         }

@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -53,6 +54,8 @@ class MainActivity : AudioServiceActivity() {
                         mapOf(
                             "notifications" to getSystemService(NotificationManager::class.java).areNotificationsEnabled(),
                             "exact" to Scheduler.canExact(this),
+                            // The adhan plays on the alarm stream, so this volume decides whether it is heard.
+                            "volume" to (getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_ALARM) > 0),
                             "battery" to getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName),
                         ),
                     )
@@ -92,6 +95,8 @@ class MainActivity : AudioServiceActivity() {
             "exact" -> if (Build.VERSION.SDK_INT >= 31) {
                 startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
             }
+            // Raises the alarm volume one step and shows the system slider.
+            "volume" -> getSystemService(AudioManager::class.java).adjustStreamVolume(AudioManager.STREAM_ALARM, AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI)
             // Opens the system list; no special permission is requested.
             "battery" -> startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
         }

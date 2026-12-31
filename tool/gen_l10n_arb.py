@@ -194,10 +194,11 @@ fajrNote|Waktu Subuh otomatis memakai rekaman azan Subuh.|Fajr automatically use
 permNotif|Izinkan notifikasi|Allow notifications
 permExact|Izinkan alarm tepat waktu|Allow exact alarms
 permBattery|Kecualikan dari penghemat baterai|Exempt from battery optimisation
+permVolume|Volume alarm masih nol, ketuk untuk menaikkan|Alarm volume is zero, tap to raise it
 permWhy|Azan memerlukan izin notifikasi dan alarm tepat waktu. Sebagian ponsel juga membatasi aplikasi di latar belakang.|Adhan needs notification and exact-alarm permission. Some phones also restrict background apps.
 granted|Sudah diizinkan|Allowed
 scheduledCount|{n} alarm terjadwal|{n} alarms scheduled
-forceStopNote|Alarm tidak berbunyi bila aplikasi di-Force Stop atau ponsel mati.|Alarms do not ring if the app is force-stopped or the phone is off.
+forceStopNote|Azan memakai volume alarm. Alarm tidak berbunyi bila aplikasi di-Force Stop atau ponsel mati. Di Xiaomi, Oppo, Vivo, dan Realme, aktifkan juga Mulai otomatis untuk Quranly.|The adhan uses the alarm volume. Alarms do not ring if the app is force-stopped or the phone is off. On Xiaomi, Oppo, Vivo and Realme, also turn on Autostart for Quranly.
 appearance|Tampilan|Appearance
 themeLight|Terang|Light
 themeDark|Gelap|Dark

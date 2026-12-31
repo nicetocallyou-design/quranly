@@ -29,6 +29,10 @@ jobs:
       - run: flutter build apk --release --build-number=${{ github.run_number }}
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      - name: Check the adhan audio survived release shrinking
+        run: |
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          unzip -l "$apk" | awk '$4 ~ /^res\/.*\.m4a$/ && $1 > 100000 {print; n++} END {print n+0, "adhan files"; exit n < 3}'
       - run: cd android && ./gradlew :app:testReleaseUnitTest
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
