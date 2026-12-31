@@ -27,6 +27,7 @@ flutter:
   generate: true
   assets:
     - assets/quran/quran.json
+    - assets/dzikir/
   fonts:
     - family: Jakarta
       fonts:

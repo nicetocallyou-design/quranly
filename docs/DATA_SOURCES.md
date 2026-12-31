@@ -18,6 +18,7 @@
 | Foto masjid Banda Aceh | Wikimedia Commons, "Meuseujid Raya Baiturrahman, Aceh.jpg", Si Gam | CC BY-SA 3.0; dipotong dan digelapkan (diunduh saat build) |
 | Daftar 514 kabupaten/kota dan koordinat | [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah), Cahya DSN | MIT |
 | Foto daerah lain | Dicari otomatis saat dipakai: masjid daerah itu, ilustrasi artikel Wikipedia Indonesia, pemandangan daerah, masjid raya provinsi, lalu daerah tetangga terdekat (berkas Wikimedia Commons); pembuat dan lisensi ditampilkan di kartu | Hanya CC atau domain publik |
+| Zikir pagi dan petang (Arab, latin, terjemahan, keutamaan, rujukan) | [fitrahive/dua-dhikr](https://github.com/fitrahive/dua-dhikr) commit 326251f, disalin apa adanya ke `assets/dzikir/` | MIT, (c) 2023 Fitrahive. Rujukan hadits berasal dari penyusun data dan belum diperiksa ustadz |
 | Font | Amiri Quran, Plus Jakarta Sans | SIL OFL 1.1 |
 | Waktu shalat | `com.batoulapps.adhan:adhan:1.2.1` | MIT |
 

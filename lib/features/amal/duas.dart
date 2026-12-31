@@ -12,14 +12,6 @@ const quranDuas = <({String id, String en, int surah, int from, int to})>[
   (id: 'Memohon rahmat', en: 'Asking for mercy', surah: 23, from: 118, to: 118),
 ];
 
-/// Recited morning and evening: Ayat al-Kursi, then Al-Ikhlas, Al-Falaq and An-Nas three times each.
-const dhikrPassages = <({int surah, int from, int to, int times})>[
-  (surah: 2, from: 255, to: 255, times: 1),
-  (surah: 112, from: 1, to: 4, times: 3),
-  (surah: 113, from: 1, to: 5, times: 3),
-  (surah: 114, from: 1, to: 6, times: 3),
-];
-
 const tasbihPhrases = <({String arabic, String latin})>[
   (arabic: 'سُبْحَانَ اللهِ', latin: 'Subhanallah'),
   (arabic: 'الْحَمْدُ لِلَّهِ', latin: 'Alhamdulillah'),

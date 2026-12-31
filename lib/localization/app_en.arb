@@ -282,6 +282,20 @@
  "dhikr": "Dhikr",
  "morningDhikr": "Morning dhikr",
  "eveningDhikr": "Evening dhikr",
+ "dzikirDone": "{done} of {total} readings done",
+ "@dzikirDone": {
+  "placeholders": {
+   "done": {
+    "type": "Object"
+   },
+   "total": {
+    "type": "Object"
+   }
+  }
+ },
+ "virtueAndSource": "Virtue and source",
+ "dzikirFinished": "Done",
+ "dzikirSource": "Text and references: fitrahive/dua-dhikr (MIT). If in doubt, ask a scholar you trust.",
  "tasbih": "Digital tasbih",
  "reset": "Reset",
  "tapToCount": "Tap to count",

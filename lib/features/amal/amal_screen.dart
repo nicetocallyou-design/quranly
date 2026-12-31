@@ -12,6 +12,7 @@ import '../../domain/journey.dart';
 import '../audio/audio.dart';
 import '../prayer_times/prayer_widgets.dart';
 import 'duas.dart';
+import 'dzikir_screen.dart';
 
 class AmalScreen extends StatelessWidget {
   const AmalScreen({super.key});
@@ -41,6 +42,8 @@ class AmalPage extends StatelessWidget {
       'duas' => (t.duas, const _Duas() as Widget),
       'charity' => (t.charity, const _CharityTab()),
       'journal' => (t.journal, const _Journal()),
+      'pagi' => (t.morningDhikr, const DzikirList(evening: false)),
+      'petang' => (t.eveningDhikr, const DzikirList(evening: true)),
       _ => (t.dhikr, const _Dhikr()),
     };
     return Scaffold(appBar: AppBar(title: Text(title)), body: SafeArea(child: body));
@@ -118,9 +121,13 @@ class _DhikrState extends ConsumerState<_Dhikr> {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    final q = ref.watch(quranProvider);
     final p = tasbihPhrases[_phrase];
     return ListView(padding: const EdgeInsets.all(20), children: [
+      Row(children: [
+        Expanded(child: ActionTile(icon: Icons.wb_sunny_rounded, label: t.morningDhikr, onTap: () => context.push('/amal/pagi'))),
+        const SizedBox(width: 12),
+        Expanded(child: ActionTile(icon: Icons.nights_stay_rounded, label: t.eveningDhikr, onTap: () => context.push('/amal/petang'))),
+      ]),
       SectionTitle(t.tasbih, trailing: TextButton(onPressed: () => _set(0), child: Text(t.reset))),
       Wrap(spacing: 8, children: [
         for (var i = 0; i < tasbihPhrases.length; i++)
@@ -150,10 +157,6 @@ class _DhikrState extends ConsumerState<_Dhikr> {
           ),
         ),
       ),
-      for (final title in [t.morningDhikr, t.eveningDhikr])
-        ExpansionTile(title: Text(title), children: [
-          for (final d in dhikrPassages) _Passage(surah: d.surah, from: d.from, to: d.to, title: '${q.surahs[d.surah - 1].latin} · ${d.times}×'),
-        ]),
     ]);
   }
 }

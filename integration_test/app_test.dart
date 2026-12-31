@@ -81,6 +81,9 @@ void main() {
     await tap(find.text('Amal').last);
     await tap(find.text('Zikir'));
     await shot('11-dhikr');
+    await tap(find.text('Zikir pagi'));
+    await shot('11-dzikir-pagi');
+    await back();
     await back();
     await tap(find.text('Beranda').last);
     await tap(find.text('Kiblat'), 3000);

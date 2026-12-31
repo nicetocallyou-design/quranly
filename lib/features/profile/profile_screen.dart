@@ -219,6 +219,7 @@ Photos (loaded online, cropped and darkened), Wikimedia Commons (creativecommons
   Masjid Nasional Al-Akbar Surabaya-26, Indonesiagood, CC BY 4.0
   Masjid Raya Al Mashun Medan, Herusutimbul, CC BY-SA 4.0
   Meuseujid Raya Baiturrahman, Aceh, Si Gam, CC BY-SA 3.0
+Morning and evening dzikir: github.com/fitrahive/dua-dhikr (MIT, (c) 2023 Fitrahive)
 Fonts: Amiri Quran and Plus Jakarta Sans (SIL OFL 1.1)
 Prayer calculation: adhan-java by Batoul Apps (MIT)
 ''';

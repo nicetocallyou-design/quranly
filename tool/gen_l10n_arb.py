@@ -126,6 +126,10 @@ prayerTracker|Shalat harian|Daily prayers
 dhikr|Zikir|Dhikr
 morningDhikr|Zikir pagi|Morning dhikr
 eveningDhikr|Zikir petang|Evening dhikr
+dzikirDone|{done} dari {total} bacaan selesai|{done} of {total} readings done
+virtueAndSource|Keutamaan dan rujukan|Virtue and source
+dzikirFinished|Selesai|Done
+dzikirSource|Teks dan rujukan: fitrahive/dua-dhikr (MIT). Bila ragu, tanyakan kepada ustadz yang Anda percaya.|Text and references: fitrahive/dua-dhikr (MIT). If in doubt, ask a scholar you trust.
 tasbih|Tasbih digital|Digital tasbih
 reset|Ulang|Reset
 tapToCount|Ketuk untuk menghitung|Tap to count
