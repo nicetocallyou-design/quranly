@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/common.dart';
+import '../../core/native.dart';
 import '../../data/store.dart';
 
 /// One reading of the morning or evening dzikir, exactly as in assets/dzikir (github.com/fitrahive/dua-dhikr).
@@ -129,7 +130,7 @@ class _DzikirListState extends ConsumerState<DzikirList> {
                 onPressed: count >= times
                     ? null
                     : () {
-                        HapticFeedback.lightImpact();
+                        Native.vibrate(done: count + 1 >= times);
                         _set(i, count + 1);
                       },
                 icon: Icon(count >= times ? Icons.check_circle : Icons.touch_app_rounded),

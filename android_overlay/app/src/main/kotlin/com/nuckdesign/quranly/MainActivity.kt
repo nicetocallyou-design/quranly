@@ -9,6 +9,8 @@ import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.provider.Settings
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -37,6 +39,7 @@ class MainActivity : AudioServiceActivity() {
                         val p = Config.load(this).params
                         result.success(p?.let { PrayerEngine.times(it, call.argument("y")!!, call.argument("m")!!, call.argument("d")!!) })
                     }
+                    "vibrate" -> { vibrate(call.arguments as Boolean); result.success(null) }
                     "hijri" -> result.success(Config.load(this).hijri(call.arguments as Long))
                     "widgetData" -> {
                         val edit = Config.prefs(this).edit()
@@ -78,6 +81,15 @@ class MainActivity : AudioServiceActivity() {
                 result.error("native", e.message, null)
             }
         }
+    }
+
+    /** One short buzz per count; a double buzz when a target is reached. */
+    private fun vibrate(done: Boolean) {
+        val vibrator = getSystemService(Vibrator::class.java) ?: return
+        vibrator.vibrate(
+            if (done) VibrationEffect.createWaveform(longArrayOf(0, 120, 90, 180), -1)
+            else VibrationEffect.createOneShot(45, VibrationEffect.DEFAULT_AMPLITUDE),
+        )
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -31,6 +31,8 @@ abstract final class Native {
     return r == null ? null : (day: r['d'] as int, month: r['m'] as int, year: r['y'] as int);
   }
 
+  /// A buzz that confirms a dzikir count; [done] gives a double buzz.
+  static Future<void> vibrate({bool done = false}) => _call('vibrate', done);
   static Future<void> widgetData(Map<String, Object?> data) => _call('widgetData', data);
   static Future<void> testAdhan(String prayer) => _call('testAdhan', prayer);
   static Future<void> testAlarm(int seconds) => _call('testAlarm', seconds);

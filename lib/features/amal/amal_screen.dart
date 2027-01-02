@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../../core/common.dart';
+import '../../core/native.dart';
 import '../../data/quran_repository.dart';
 import '../../data/store.dart';
 import '../../design_system/theme.dart';
@@ -144,7 +144,8 @@ class _DhikrState extends ConsumerState<_Dhikr> {
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
           onTap: () {
-            HapticFeedback.lightImpact();
+            // Double buzz at every 33rd count, the usual tasbih round.
+            Native.vibrate(done: (_count + 1) % 33 == 0);
             _set(_count + 1);
           },
           child: Padding(
